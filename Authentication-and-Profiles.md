@@ -1,8 +1,11 @@
 # Authentication and Profiles
 
-## 互動登入
+***English** · [繁體中文](Authentication-and-Profiles-zh-TW)*
 
-要求 username 與不回顯的 password，成功後把 token 存入作業系統 keyring：
+## Interactive login
+
+Prompts for a username and a password that is not echoed, then stores the token in the operating
+system keyring:
 
 ```sh
 taiga auth login \
@@ -10,12 +13,13 @@ taiga auth login \
   --profile company
 ```
 
-`--host` 指向 Taiga **frontend**，CLI 會讀取它的 `conf.json` 找出真正的 API base URL，因此部署在
-`/taiga/` 這類子路徑的站台也能自動發現。若你已經知道 API URL，可以改用 `--api-url` 直接指定；兩者互斥。
+`--host` points at the Taiga **frontend**. The CLI reads its `conf.json` to discover the real API
+base URL, so sites deployed under a subpath such as `/taiga/` are found automatically. If you already
+know the API URL, pass `--api-url` instead; the two flags are mutually exclusive.
 
-互動登入需要 TTY。在 CI 或任何非互動環境請改用 token 登入。
+Interactive login requires a TTY. In CI or any non-interactive environment, use token login.
 
-## 以既有 token 登入
+## Logging in with an existing token
 
 ```sh
 printf '%s\n' "$TOKEN" |
@@ -25,10 +29,11 @@ printf '%s\n' "$TOKEN" |
     --with-token
 ```
 
-CLI 會用這個 token 呼叫 `users/me` 驗證後才寫入 keyring。SSO 或 LDAP 站台沒有通用的互動登入流程，但只要
-站台允許，就可以用這個方式匯入既有 token。
+The CLI calls `users/me` with the token to validate it before writing it to the keyring. SSO and LDAP
+sites have no generic interactive login flow, but as long as the site permits it you can import an
+existing token this way.
 
-## 狀態與登出
+## Status and logout
 
 ```sh
 taiga auth status
@@ -36,19 +41,20 @@ taiga auth status --json
 taiga auth logout
 ```
 
-`logout` 只刪除目前 profile 對應的 keyring 項目，不會動到設定檔中的 API URL 與預設專案。
+`logout` removes only the keyring entry for the current profile. The API URL and default project in
+the config file are left alone.
 
-## Token 來源優先序
+## Token resolution order
 
-1. `TAIGA_TOKEN` 環境變數
-2. OS keyring 中 `profile|api_url` 對應的項目
+1. The `TAIGA_TOKEN` environment variable
+2. The keyring entry for `profile|api_url`
 
-keyring 的 key 同時包含 profile 與 API URL，所以同一個 profile 換到別的站台不會誤用舊 token。Token 永遠
-不會寫進設定檔。
+The keyring key includes both the profile and the API URL, so pointing one profile at a different
+site never reuses the old token. Tokens are never written to the config file.
 
-## Profile
+## Profiles
 
-設定檔位於作業系統的使用者設定目錄：
+The config file lives in the operating system's user config directory:
 
 ```toml
 current_profile = "company"
@@ -66,9 +72,9 @@ taiga config set api-url https://taiga.example.com/taiga/api/v1/
 taiga config set project example-project
 ```
 
-Profile 名稱只接受英數字與 `-`、`_`、`.`。
+Profile names accept letters, digits, and `-`, `_`, `.` only.
 
-## 設定優先序
+## Setting resolution order
 
 ```text
 command flag
@@ -78,9 +84,9 @@ command flag
 → safe defaults
 ```
 
-## 綁定單一 Git repository
+## Pinning to one Git repository
 
-把 profile 與 project 限定在目前的 repository：
+Scope a profile and project to the current repository:
 
 ```sh
 taiga project use example-project --local
@@ -88,5 +94,6 @@ taiga config set project example-project --local
 taiga config list --local
 ```
 
-這些值寫進 `.git/config` 的 `taiga.profile` 與 `taiga.project`，屬於 repository 的本機設定，不會被 commit，
-也不會影響其他目錄。不在 Git repository 中時，`--local` 會明確回報錯誤而不是靜默忽略。
+These values are written to `taiga.profile` and `taiga.project` in `.git/config`. They are local
+repository settings, so they are never committed and never affect other directories. Outside a Git
+repository, `--local` fails with a clear error rather than silently doing nothing.

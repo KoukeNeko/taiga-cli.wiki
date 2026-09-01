@@ -1,11 +1,11 @@
-**[首頁](Home)**
+**[Home](Home)** · [繁體中文](Home-zh-TW)
 
-**入門**
+**Getting started**
 - [Installation](Installation)
 - [Authentication and Profiles](Authentication-and-Profiles)
 - [JSON Contract](JSON-Contract)
 
-**指令參考**
+**Command reference**
 - [Projects](Projects)
 - [Members and Roles](Members-and-Roles)
 - [Work Items](Work-Items)
@@ -18,7 +18,7 @@
 - [Webhooks](Webhooks)
 - [Account and Integrations](Account-and-Integrations)
 
-**運維**
+**Operations**
 - [Shell Completion](Shell-Completion)
 - [Diagnostics](Diagnostics)
 - [Security Model](Security-Model)

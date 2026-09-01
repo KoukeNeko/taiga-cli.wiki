@@ -1,6 +1,8 @@
 # Wiki Pages
 
-## Wiki page
+***English** · [繁體中文](Wiki-Pages-zh-TW)*
+
+## Wiki pages
 
 ```sh
 taiga wiki list
@@ -13,12 +15,13 @@ taiga wiki history api-guide --type activity
 taiga wiki delete api-guide --yes
 ```
 
-Wiki identifier 支援裸 slug、`project#slug` 與 Taiga 的 Wiki 網址。
+A wiki identifier can be a bare slug, a `project#slug` pair, or a Taiga wiki URL.
 
-`--body-file` 接受檔案路徑，或用 `-` 從 stdin 讀取，適合把 Markdown 從其他工具管線送進來。編輯使用
-樂觀鎖；非互動刪除必須提供 `--yes`。
+`--body-file` takes a file path, or `-` to read from stdin, which makes it easy to pipe Markdown in
+from another tool. Editing uses optimistic concurrency control, and deleting requires `--yes` when
+non-interactive.
 
-## Navigation link
+## Navigation links
 
 ```sh
 taiga wiki-link list
@@ -27,7 +30,8 @@ taiga wiki-link edit api-guide --title "Public API Guide"
 taiga wiki-link delete api-guide --yes
 ```
 
-Taiga 由 title 產生 immutable 的 `href`，之後改 title 不會改變 href。建立 link 時，在權限允許的情況下
-Taiga 也會一併建立對應的 Wiki page。
+Taiga derives an immutable `href` from the title, so changing the title later does not change the
+href. When permissions allow, creating a link also creates the corresponding wiki page.
 
-**刪除 link 不會刪除 page** —— 頁面內容仍在，只是從側邊導覽移除。要真正刪除內容請用 `wiki delete`。
+**Deleting a link does not delete the page** — the content remains, it is simply removed from the
+side navigation. To delete the content itself, use `wiki delete`.

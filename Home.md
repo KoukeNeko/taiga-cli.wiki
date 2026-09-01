@@ -1,44 +1,49 @@
-# Taiga CLI 使用手冊
+# Taiga CLI Handbook
 
-以 Go 實作的 [Taiga 6](https://taiga.io/) 命令列工具。本手冊是完整的指令參考；專案概觀、設計原則與
-建置方式見 [README](https://github.com/KoukeNeko/Taiga-CLI)。
+***English** · [繁體中文](Home-zh-TW)*
 
-## 從這裡開始
+A [Taiga 6](https://taiga.io/) command line tool written in Go. This handbook is the full command
+reference; for the project overview, design principles, and build instructions see the
+[README](https://github.com/KoukeNeko/Taiga-CLI).
 
-| 頁面 | 內容 |
+## Start here
+
+| Page | Contents |
 | --- | --- |
-| [Installation](Installation) | 建置、安裝、升級與 checksum 驗證 |
-| [Authentication and Profiles](Authentication-and-Profiles) | 登入、token 來源、多 profile 與 Git-local 綁定 |
-| [JSON Contract](JSON-Contract) | `--json`、`--fields`、exit code、schema descriptor 與 dry run |
+| [Installation](Installation) | Building, installing, upgrading, and verifying checksums |
+| [Authentication and Profiles](Authentication-and-Profiles) | Logging in, token sources, multiple profiles, Git-local pinning |
+| [JSON Contract](JSON-Contract) | `--json`, `--fields`, exit codes, schema descriptors, dry runs |
 
-## 指令參考
+## Command reference
 
-| 頁面 | 涵蓋指令 |
+| Page | Commands |
 | --- | --- |
-| [Projects](Projects) | `project`、`csv` |
-| [Members and Roles](Members-and-Roles) | `member`、`role` |
-| [Work Items](Work-Items) | `epic`、`story`、`task`、`issue`、`comment` |
+| [Projects](Projects) | `project`, `csv` |
+| [Members and Roles](Members-and-Roles) | `member`, `role` |
+| [Work Items](Work-Items) | `epic`, `story`, `task`, `issue`, `comment` |
 | [Sprints](Sprints) | `sprint` |
-| [Wiki Pages](Wiki-Pages) | `wiki`、`wiki-link` |
+| [Wiki Pages](Wiki-Pages) | `wiki`, `wiki-link` |
 | [Attachments](Attachments) | `attachment` |
-| [Metadata and Custom Fields](Metadata-and-Custom-Fields) | `metadata`、`custom-field`、`due-date`、`swimlane`、`tag` |
-| [Search, Timeline and Stats](Search-Timeline-and-Stats) | `search`、`timeline`、`stats` |
+| [Metadata and Custom Fields](Metadata-and-Custom-Fields) | `metadata`, `custom-field`, `due-date`, `swimlane`, `tag` |
+| [Search, Timeline and Stats](Search-Timeline-and-Stats) | `search`, `timeline`, `stats` |
 | [Batch Operations](Batch-Operations) | `batch` |
 | [Webhooks](Webhooks) | `webhook` |
-| [Account and Integrations](Account-and-Integrations) | `notification`、`application`、`storage`、`integration` |
+| [Account and Integrations](Account-and-Integrations) | `notification`, `application`, `storage`, `integration` |
 
-## 運維
+## Operations
 
-| 頁面 | 內容 |
+| Page | Contents |
 | --- | --- |
-| [Shell Completion](Shell-Completion) | 四種 shell 的補全與 metadata 快取 |
-| [Diagnostics](Diagnostics) | `doctor` 與可分享的診斷包 |
-| [Security Model](Security-Model) | 重試、OCC、secret 處理與破壞性操作的界線 |
-| [Development and Testing](Development-and-Testing) | 單元測試、Docker E2E 與 release packaging |
+| [Shell Completion](Shell-Completion) | Completion for four shells and the metadata cache |
+| [Diagnostics](Diagnostics) | `doctor` and shareable diagnostic bundles |
+| [Security Model](Security-Model) | Retries, OCC, secret handling, and the limits on destructive actions |
+| [Development and Testing](Development-and-Testing) | Unit tests, Docker E2E, and release packaging |
 
-## 共通約定
+## Shared conventions
 
-- 工作項目可用裸 ref、`project#ref` 或 Taiga 網址指定。
-- 需要專案的指令會依序使用 `--project`、`TAIGA_PROJECT`、Git-local 設定、profile 預設值。
-- 破壞性操作在非互動模式下必須提供 `--yes`。
-- 支援寫入的指令幾乎都提供 `--dry-run`，它會解析與驗證但不送出任何寫入請求。
+- Work items accept a bare ref, a `project#ref` pair, or a Taiga URL.
+- Commands that need a project fall back through `--project`, `TAIGA_PROJECT`, Git-local settings,
+  and the profile default, in that order.
+- Destructive actions require `--yes` when there is no terminal.
+- Almost every write command offers `--dry-run`, which resolves and validates without sending any
+  write request.

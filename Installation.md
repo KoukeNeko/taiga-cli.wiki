@@ -1,38 +1,43 @@
 # Installation
 
-## 從原始碼建置
+***English** · [繁體中文](Installation-zh-TW)*
 
-需要 Go 1.25 或更新版本。
+## Building from source
+
+Requires Go 1.25 or newer.
 
 ```sh
 make build
 ./bin/taiga version
 ```
 
-安裝到 `~/.local/bin`：
+Install into `~/.local/bin`:
 
 ```sh
 make install
 ```
 
-自訂安裝位置：
+Choose your own location:
 
 ```sh
 make install PREFIX=/usr/local
 ```
 
-`taiga version` 會顯示版本、commit、建置時間與平台；`--json` 可取得結構化輸出。
+`taiga version` reports the version, commit, build time, and platform; add `--json` for structured
+output.
 
-## Release archive
+## Release archives
 
-正式 release archive 的下載、SHA-256 checksum 驗證、shell completion 安裝與升級步驟，見 repository 中的
-[INSTALL.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/INSTALL.md)。
+Downloads, SHA-256 checksum verification, shell completion setup, and upgrade steps for published
+release archives are documented in
+[INSTALL.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/INSTALL.md).
 
-每個 release 包含六個平台的 deterministic archive、四種 shell completion、`SHA256SUMS` 與一份
-SPDX 2.3 SBOM。相同的 source、Go toolchain、version、commit 與 `SOURCE_DATE_EPOCH` 會產生位元完全相同的
-archive，因此第三方可以獨立重建並比對。
+Each release ships deterministic archives for six platforms, completions for four shells, a
+`SHA256SUMS` file, and an SPDX 2.3 SBOM. The same source, Go toolchain, version, commit, and
+`SOURCE_DATE_EPOCH` produce byte-identical archives, so a third party can rebuild and compare
+independently.
 
-## 自行重建 release artifacts
+## Rebuilding release artifacts yourself
 
 ```sh
 make release \
@@ -41,9 +46,10 @@ make release \
   SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
 ```
 
-輸出位於 `dist/v0.1.0/`。
+Output lands in `dist/v0.1.0/`.
 
-## 支援平台
+## Supported platforms
 
-macOS、Linux、Windows 的 `amd64` 與 `arm64`，全部以 `CGO_ENABLED=0` 建置。已驗證的 Taiga 版本與登入方式
-見 [COMPATIBILITY.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/COMPATIBILITY.md)。
+macOS, Linux, and Windows on `amd64` and `arm64`, all built with `CGO_ENABLED=0`. Verified Taiga
+versions and login methods are listed in
+[COMPATIBILITY.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/COMPATIBILITY.md).

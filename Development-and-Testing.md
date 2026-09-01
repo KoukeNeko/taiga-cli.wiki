@@ -1,8 +1,10 @@
 # Development and Testing
 
-## 快速迴圈
+***English** · [繁體中文](Development-and-Testing-zh-TW)*
 
-不需要 Docker：
+## The fast loop
+
+No Docker required:
 
 ```sh
 make test
@@ -10,13 +12,13 @@ make test-race
 make lint
 ```
 
-`make lint` 會執行 `go vet` 與 `golangci-lint run`。完整的門檻：
+`make lint` runs `go vet` and `golangci-lint run`. The complete gate:
 
 ```sh
 make verify
 ```
 
-等同於 `test`、`test-race`、`lint` 與 `build`。
+which is `test`, `test-race`, `lint`, and `build` together.
 
 ## Docker E2E
 
@@ -24,37 +26,41 @@ make verify
 make test-integration
 ```
 
-Harness 會用獨立的 `taiga-cli-e2e` Compose project 在 `localhost:19000` 起一套真實的 Taiga，等待 API
-就緒後建置 CLI 並執行帶 `integration` build tag 的測試，涵蓋 auth、專案、敏捷流程、Wiki、附件、
-batch、stats 與 export/import。
+The harness brings up a real Taiga in a dedicated `taiga-cli-e2e` Compose project on
+`localhost:19000`, waits for the API, builds the CLI, and runs the tests behind the `integration`
+build tag, covering auth, projects, agile workflows, wiki, attachments, batch, stats, and
+export/import.
 
-測試自行建立臨時帳號、專案與 Issue，結束時只清除**自己的** container 與 volume，不會存取或清除你日常
-使用的 `localhost:9000` Taiga 實例。
+The tests create their own throwaway account, project, and issues, and on exit tear down only
+**their own** containers and volumes — they never touch the Taiga instance you use day to day.
 
-E2E 測試位於 `test/e2e`，因為有 `//go:build integration` 標籤，所以不會被 `go test ./...` 執行到。
+The E2E tests live in `test/e2e`. Because of the `//go:build integration` tag they are not picked up
+by `go test ./...`.
 
-## 專案結構
+## Project layout
 
 ```text
-cmd/taiga            CLI 進入點
-cmd/releasepack      跨平台可重現打包工具
-internal/cli         Cobra 指令層
+cmd/taiga            CLI entry point
+cmd/releasepack      Cross-platform reproducible packaging tool
+internal/cli         Cobra command layer
 internal/taiga       Taiga REST API client
-internal/config      TOML profile 與 Git-local 設定
-internal/credential  OS keyring 抽象
-internal/output      JSON envelope 與欄位過濾
-internal/completioncache  補全 metadata 快取
-internal/atomicfile  原子檔案寫入
-internal/version     由 ldflags 注入的建置資訊
-internal/releasepack Archive、checksum 與 SBOM 產生
+internal/config      TOML profiles and Git-local settings
+internal/credential  OS keyring abstraction
+internal/output      JSON envelopes and field filtering
+internal/completioncache  Completion metadata cache
+internal/atomicfile  Atomic file replacement
+internal/version     Build information injected via ldflags
+internal/releasepack Archives, checksums, and SBOM generation
 ```
 
-`internal/taiga` 不依賴 `internal/cli`，可以當成獨立的 Taiga SDK 使用。
+`internal/taiga` does not depend on `internal/cli` and can be used as a standalone Taiga SDK.
 
-## 測試策略
+## Testing approach
 
-`internal/cli` 的 `App` 把所有 I/O 與副作用（stdin/stdout/stderr、HTTP client、環境變數、工作目錄、
-keyring）都做成可注入的欄位，因此指令層的測試完全不需要碰真實環境或網路，全部以 `httptest` 驅動。
+The `App` type in `internal/cli` exposes every I/O dependency and side effect as an injectable field
+— stdin, stdout, stderr, the HTTP client, environment lookups, the working directory, and the keyring
+— so command-layer tests never touch the real environment or network. They run entirely against
+`httptest`.
 
 ## Release packaging
 
@@ -65,8 +71,9 @@ make release \
   SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
 ```
 
-產生六個平台的 archive、四種 shell completion、`SHA256SUMS` 與 SPDX 2.3 SBOM，輸出在 `dist/<version>/`。
-CI 會重建 Linux archive 並逐位元比對，確保可重現性。
+This produces archives for six platforms, completions for four shells, `SHA256SUMS`, and an SPDX 2.3
+SBOM under `dist/<version>/`. CI rebuilds the Linux archive and compares it byte for byte to prove
+reproducibility.
 
-維護者的完整發布流程見
-[RELEASING.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/RELEASING.md)。
+The full maintainer release process is in
+[RELEASING.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/RELEASING.md).

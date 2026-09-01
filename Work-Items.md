@@ -1,10 +1,13 @@
 # Work Items
 
-涵蓋 Epic、User Story、Task 與 Issue，以及四者共用的 watch、vote、history 與 comment 操作。
+***English** · [繁體中文](Work-Items-zh-TW)*
 
-## 指定工作項目
+Covers epics, user stories, tasks, and issues, plus the watch, vote, history, and comment operations
+they share.
 
-`epic`、`story`、`task`、`issue` 的位置參數都接受三種寫法：
+## Addressing a work item
+
+The positional argument of `epic`, `story`, `task`, and `issue` accepts three forms:
 
 ```text
 42
@@ -12,9 +15,10 @@ example-project#42
 https://taiga.example.com/taiga/project/example-project/issue/42
 ```
 
-裸 ref 會套用目前選定的專案；`project#ref` 與網址則可以跨專案操作，不必先切換專案。
+A bare ref applies to the currently selected project. A `project#ref` pair or a URL works across
+projects without switching first.
 
-## Issue
+## Issues
 
 ```sh
 taiga issue list
@@ -27,13 +31,14 @@ taiga issue close 42 --status Closed
 taiga issue delete 42 --yes
 ```
 
-Status、priority、severity 與 type 都用名稱指定，CLI 會解析成 ID；名稱找不到或對應到多筆時會分別回報
-`unknown_status` 與 `ambiguous_status`，不會猜測。
+Status, priority, severity, and type are given by name and resolved to IDs. A name that matches
+nothing reports `unknown_status`, and one that matches several reports `ambiguous_status` — the CLI
+never guesses.
 
-`close` 在專案只有一個 closed status 時可以省略 `--status`；有多個時，互動模式會列出選項詢問，
-非互動模式則要求明確指定。
+`close` may omit `--status` when the project has exactly one closed status. With several, interactive
+runs list the options and ask, while non-interactive runs require an explicit choice.
 
-## User Story
+## User stories
 
 ```sh
 taiga story list --sprint backlog
@@ -46,10 +51,10 @@ taiga story comment 51 --body "Ready for review"
 taiga story close 51 --status Closed
 ```
 
-`story` 也可以寫成 `userstory` 或 `us`。Story 支援多位 assignee，`--to` 可重複指定。
-`story move --sprint backlog` 會把 Story 移回 backlog。
+`story` can also be written as `userstory` or `us`. Stories support multiple assignees, so `--to` may
+be repeated. `story move --sprint backlog` returns the story to the backlog.
 
-## Task
+## Tasks
 
 ```sh
 taiga task list --story 51
@@ -66,10 +71,10 @@ taiga task move 72 --sprint sprint-27
 taiga task move 72 --sprint backlog
 ```
 
-Task 不一定要屬於某個 Story。指定 `--story` 時，Task 會自動繼承該 Story 的 Sprint；
-`--sprint backlog` 會同時解除 parent Story 與 Sprint 的關聯。
+A task does not have to belong to a story. When `--story` is given, the task inherits that story's
+sprint; `--sprint backlog` clears both the parent story and the sprint.
 
-## Epic
+## Epics
 
 ```sh
 taiga epic list
@@ -85,21 +90,23 @@ taiga epic close 8
 taiga epic delete 8 --yes
 ```
 
-Epic 與 Story 是**多對多**關聯。`link` 與 `unlink` 接受其他專案的 Story ref 或網址，不會把 Story 當成
-Epic 的單一 parent，也不會影響 Story 既有的其他 Epic 關聯。
+Epics and stories have a **many-to-many** relationship. `link` and `unlink` accept a story ref or URL
+from another project, do not treat the story as having a single parent epic, and do not disturb the
+story's other epic links.
 
-## 樂觀鎖與 `--base-version`
+## Optimistic concurrency and `--base-version`
 
-所有編輯類指令都會先讀取目前的 `version` 再送出 PATCH。若在這之間有人改動了同一筆資料，Taiga 會拒絕，
-CLI 回報 `occ_conflict` 並以 exit code 6 結束 —— 它不會自動 merge，也不會覆寫別人的變更。
+Every edit command reads the current `version` before sending its PATCH. If someone else changed the
+same record in between, Taiga rejects the write, and the CLI reports `occ_conflict` and exits with
+code 6 — it does not merge automatically and does not overwrite anyone's changes.
 
-需要自行掌控時，可以用 `--base-version` 明確指定要以哪個版本為基礎：
+To control this yourself, name the base version explicitly:
 
 ```sh
 taiga issue edit 42 --subject "New subject" --base-version 7
 ```
 
-## Watch、vote 與 participants
+## Watching, voting, and participants
 
 ```sh
 taiga issue watch 42
@@ -110,8 +117,9 @@ taiga issue unvote 42
 taiga issue voters 42
 ```
 
-- watch／unwatch 與 watcher list 支援 issue、story、task、epic、wiki。
-- vote／unvote 與 voter list 支援 issue、story、task、epic（wiki 沒有 voters）。
+- Watch, unwatch, and watcher lists work for issues, stories, tasks, epics, and wiki pages.
+- Vote, unvote, and voter lists work for issues, stories, tasks, and epics (wiki pages have no
+  voters).
 
 ## History
 
@@ -122,9 +130,9 @@ taiga story history 51 --type activity
 taiga task history 72 --page 2 --limit 20
 ```
 
-`--type` 接受 `all`、`activity` 與 `comment`。
+`--type` accepts `all`, `activity`, and `comment`.
 
-## Comment 的編輯與復原
+## Editing and restoring comments
 
 ```sh
 taiga comment edit issue 42 <history-id> --body "Corrected comment"
@@ -133,6 +141,7 @@ taiga comment undelete issue 42 <history-id>
 taiga comment versions issue 42 <history-id>
 ```
 
-Comment 以 history entry ID 定位，可以從 `history --type comment` 取得。每次 mutation 之後，CLI 會回讀該
-entry 確認結果（比對 `edit_comment_date` 或 `delete_comment_date`）；若無法確認，回報 `ambiguous_commit`
-而不是假設成功。
+Comments are addressed by history entry ID, which you can obtain from `history --type comment`. After
+each mutation the CLI reads the entry back to confirm the result, comparing `edit_comment_date` or
+`delete_comment_date`. When it cannot confirm, it reports `ambiguous_commit` instead of assuming
+success.

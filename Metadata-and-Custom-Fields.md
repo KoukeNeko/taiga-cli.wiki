@@ -1,5 +1,7 @@
 # Metadata and Custom Fields
 
+***English** · [繁體中文](Metadata-and-Custom-Fields-zh-TW)*
+
 ## Workflow metadata
 
 ```sh
@@ -10,25 +12,27 @@ taiga metadata edit issue-status Review --closed=true
 taiga metadata delete issue-status Review --move-to New --yes
 ```
 
-支援八類 metadata：
+Eight kinds are supported:
 
-| kind | 說明 |
+| Kind | Meaning |
 | --- | --- |
-| `epic-status` | Epic 狀態 |
-| `story-status` | User Story 狀態 |
-| `task-status` | Task 狀態 |
-| `issue-status` | Issue 狀態 |
-| `points` | Story point 值 |
-| `priority` | Issue 優先度 |
-| `severity` | Issue 嚴重度 |
-| `issue-type` | Issue 類型 |
+| `epic-status` | Epic statuses |
+| `story-status` | User story statuses |
+| `task-status` | Task statuses |
+| `issue-status` | Issue statuses |
+| `points` | Story point values |
+| `priority` | Issue priorities |
+| `severity` | Issue severities |
+| `issue-type` | Issue types |
 
-各 kind 都接受常見的單複數與別名寫法（例如 `issue-statuses`、`us-status`、`types`）。
+Each kind also accepts common singular, plural, and alias spellings such as `issue-statuses`,
+`us-status`, and `types`.
 
-刪除必須提供**同 kind** 的 `--move-to`。Taiga 會先把關聯的工作項目與專案預設值搬到目標，再刪除該
-metadata。刪除後 CLI 會回讀確認它真的不存在，否則回報 `ambiguous_commit`。
+Deleting requires a `--move-to` of the **same kind**. Taiga moves the associated work items and the
+project default to the target before removing the metadata. Afterwards the CLI reads the record back
+to confirm it is really gone, and reports `ambiguous_commit` if it is not.
 
-## Custom field
+## Custom fields
 
 ```sh
 taiga custom-field create issue --name Environment --type dropdown --option staging --option production
@@ -39,29 +43,30 @@ taiga custom-field set issue 42 --unset Environment
 taiga custom-field delete issue Environment --yes
 ```
 
-Custom field 定義適用於 `epic`、`story`、`task` 與 `issue`。
+Custom field definitions apply to `epic`, `story`, `task`, and `issue`.
 
-### 值的型別
+### Value types
 
-`--value` 的右側會先嘗試以 JSON 解析：
+The right-hand side of `--value` is parsed as JSON first:
 
 ```sh
 --value Attempts=3                 # number
 --value Enabled=true               # boolean
 --value Notes=null                 # null
---value Environment='"staging"'    # string（JSON 引號）
---value Environment=staging        # 無法解析為 JSON，視為普通字串
+--value Environment='"staging"'    # string (JSON quotes)
+--value Environment=staging        # not valid JSON, treated as a plain string
 ```
 
-### 更新方式
+### How updates are applied
 
-設定值之前，CLI 會先 GET 目前所有 custom value 並在本機 merge，再以 custom-values 的 version 執行
-樂觀鎖 PATCH，因此不會覆寫其他欄位的值。
+Before setting a value, the CLI GETs all current custom values and merges locally, then PATCHes using
+the custom-values version under optimistic concurrency control. Other fields' values are therefore
+never clobbered.
 
-當 `--unset` 清除最後一個值時，CLI 會送出 Taiga 接受的 `null`，避免空 object 被 server 端 validator
-判定為 blank 而拒絕。
+When `--unset` clears the last remaining value, the CLI sends the `null` that Taiga accepts, avoiding
+an empty object that the server-side validator would reject as blank.
 
-## Due-date preset
+## Due-date presets
 
 ```sh
 taiga due-date list story
@@ -70,7 +75,7 @@ taiga due-date edit story "One week" --days 5
 taiga due-date delete story "One week" --yes
 ```
 
-## Swimlane
+## Swimlanes
 
 ```sh
 taiga swimlane list
@@ -79,9 +84,9 @@ taiga swimlane wip Backend "In progress" --limit 3
 taiga swimlane delete Backend --move-to Default --yes
 ```
 
-`swimlane wip` 設定的是「該 swimlane 的某個狀態欄」的 WIP 上限。
+`swimlane wip` sets the WIP limit for one status column within that swimlane.
 
-## Tag
+## Tags
 
 ```sh
 taiga tag list
@@ -91,4 +96,5 @@ taiga tag mix platform --from api --from database
 taiga tag delete platform --yes
 ```
 
-`tag mix` 把來源 tag 合併進目標 tag：所有使用來源 tag 的工作項目改用目標 tag，來源 tag 隨後消失。
+`tag mix` merges source tags into the target: every work item using a source tag switches to the
+target tag, and the source tags disappear.

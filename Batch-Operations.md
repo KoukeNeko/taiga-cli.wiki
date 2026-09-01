@@ -1,6 +1,8 @@
 # Batch Operations
 
-## 批次建立
+***English** · [繁體中文](Batch-Operations-zh-TW)*
+
+## Bulk creation
 
 ```sh
 printf '%s\n' "First issue" "Second issue" > issues.txt
@@ -12,20 +14,23 @@ taiga batch create task tasks.txt --story 51 --yes
 taiga batch create epic epics.txt --yes
 ```
 
-輸入檔中每一個非空白行是一個 subject，上限 **1000 筆與 4 MiB**。用 `-` 可從 stdin 讀取。
+Each non-blank line in the input file is one subject, up to **1000 items and 4 MiB**. Pass `-` to
+read from stdin.
 
-同一批可以套用共同的 `--status`。Issue 可指定共同的 `--sprint`；Task **必須**有 Sprint，可以直接給
-`--sprint`，或用 `--story` 從 parent Story 推導。
+One `--status` can be applied to the whole batch. Issues accept a shared `--sprint`; tasks **must**
+have a sprint, given either directly with `--sprint` or derived from a parent story with `--story`.
 
-### 限制
+### Limitations
 
-Taiga 的原生 bulk endpoint 不支援每筆不同的 description 或 assignee，也**不保證跨資源的原子交易**。
-需要逐筆設定不同欄位時，請用單筆的 `create` 指令。
+Taiga's native bulk endpoints do not support a different description or assignee per item, and they
+**do not guarantee an atomic transaction** across the batch. When you need per-item fields, use the
+single-item `create` commands.
 
-CLI 在收到成功回應後會核對回傳的筆數。若數量與送出的不一致，回報 `ambiguous_commit` 並要求你先
-`list` 確認實際結果，避免盲目重送造成重複建立。非互動執行必須提供 `--yes`。
+After a successful response the CLI checks the number of records returned. If it does not match what
+was sent, it reports `ambiguous_commit` and asks you to `list` and confirm the real outcome, so a
+blind resend cannot create duplicates. Non-interactive runs require `--yes`.
 
-## 批次搬移與排序
+## Bulk move and reorder
 
 ```sh
 taiga batch move story --id 101,102 --sprint sprint-28 --yes
@@ -33,7 +38,9 @@ taiga batch reorder story --view kanban --id 102,101 --status "In progress" --sw
 taiga batch reorder task --view taskboard --order 501=1 --order 502=2 --status "In progress" --yes
 ```
 
-`batch move` 與 `batch reorder` 支援 story、task 與 issue，使用 Taiga 的原生 bulk endpoint。
+`batch move` and `batch reorder` support stories, tasks, and issues through Taiga's native bulk
+endpoints.
 
-`reorder` 需要指定 `--view`（例如 `kanban`、`taskboard`、`backlog`），因為排序是相對於特定看板視圖的。
-可以用 `--id` 給出完整順序，或用 `--order <id>=<position>` 指定個別位置。
+`reorder` needs a `--view` such as `kanban`, `taskboard`, or `backlog`, because ordering is relative
+to a particular board view. Give the complete order with `--id`, or position individual items with
+`--order <id>=<position>`.

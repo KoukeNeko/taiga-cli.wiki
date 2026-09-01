@@ -1,5 +1,7 @@
 # Webhooks
 
+***English** · [繁體中文](Webhooks-zh-TW)*
+
 ```sh
 taiga webhook create --name CI --url https://ci.example.com/taiga --secret "$WEBHOOK_SECRET"
 taiga webhook list
@@ -9,12 +11,13 @@ taiga webhook edit CI --url https://ci.example.com/hooks/taiga
 taiga webhook delete CI --yes
 ```
 
-## Secret 處理
+## Secret handling
 
-Webhook 的 signing secret 只會送往 Taiga API，**不會**出現在成功輸出、list 結果或 dry-run 中。要輪替
-secret 就重新執行 `webhook edit --secret`。
+The webhook signing secret is sent to the Taiga API and **nowhere else**. It never appears in success
+output, list results, or dry runs. To rotate it, run `webhook edit --secret` again.
 
-## 測試投遞
+## Test deliveries
 
-`webhook test` 是要求 **Taiga server 自己**發送一次測試事件，並回報 server 記錄的投遞結果。CLI 不會直接
-連線到你的第三方 URL，因此這個指令驗證的是 Taiga 到目標端點的連通性，而不是你本機的網路。
+`webhook test` asks **the Taiga server** to send one test event and reports the delivery result the
+server recorded. The CLI never connects to your third-party URL itself, so this command verifies
+connectivity from Taiga to the endpoint, not from your machine.

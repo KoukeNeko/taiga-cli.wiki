@@ -1,10 +1,13 @@
 # JSON Contract
 
-給 Shell script、CI job 與 LLM agent 使用的穩定介面。
+***English** · [繁體中文](JSON-Contract-zh-TW)*
 
-## 要 JSON 就得明講
+The stable surface for shell scripts, CI jobs, and LLM agents.
 
-CLI **不會**因為輸出被 pipe 就自動改變格式。要機器可讀的輸出必須明確加上 `--json`：
+## Asking for JSON is explicit
+
+The CLI **never** changes its output format just because the output was piped. Machine-readable
+output requires `--json`:
 
 ```sh
 taiga issue view example-project#42 \
@@ -28,50 +31,53 @@ taiga issue view example-project#42 \
 }
 ```
 
-自動化建議一併加上 `--no-input`，確保任何需要互動的情況都變成明確的錯誤，而不是卡住等待輸入。
+Automation should add `--no-input` as well, so that anything requiring interaction becomes an
+explicit error rather than a hung process.
 
-## 三種 envelope
+## Four envelopes
 
-| 情境 | 形狀 |
+| Situation | Shape |
 | --- | --- |
-| 單筆資料 | `{ "data": {...}, "meta": {...} }` |
-| 列表 | `{ "items": [...], "page": {...}, "meta": {...} }` |
+| Single record | `{ "data": {...}, "meta": {...} }` |
+| List | `{ "items": [...], "page": {...}, "meta": {...} }` |
 | Dry run | `{ "plan": {...}, "meta": {...} }` |
-| 錯誤 | `{ "error": { "code", "message", "retryable", ... }, "meta": {...} }` |
+| Error | `{ "error": { "code", "message", "retryable", ... }, "meta": {...} }` |
 
-成功資料只寫 stdout，錯誤只寫 stderr，兩者不會混在同一個串流。
+Successful data goes to stdout and errors go to stderr; the two are never mixed into one stream.
 
-## 欄位挑選
+## Field selection
 
-`--fields` 接受逗號分隔的欄位名稱，只能與 `--json` 併用。指定了不存在的欄位時，CLI 會回報錯誤並列出
-可用欄位，而不是安靜地回傳空值。
+`--fields` takes a comma-separated list of field names and only works together with `--json`. Naming
+a field that does not exist produces an error listing the available fields, rather than silently
+returning nothing.
 
-## Contract 版本
+## Contract versioning
 
-`meta.contract` 目前是 `1`。同一個版本內只會**新增 optional 欄位**；移除欄位、改名或改變既有欄位的
-型別，都必須提升 contract 版本並在 release notes 提供遷移說明。
+`meta.contract` is currently `1`. Within one version only **optional fields are added**. Removing a
+field, renaming it, or changing the type of an existing one requires a contract version bump and
+migration notes in the release.
 
-## Schema descriptor
+## Schema descriptors
 
 ```sh
 taiga schema issue view --json
 taiga schema --json
 ```
 
-每個指令的 descriptor 包含 input 與 output 的 JSON Schema（draft 2020-12），以及兩個給自動化判斷用的
-標註：
+Each command's descriptor carries input and output JSON Schema (draft 2020-12) plus two annotations
+meant for automated decisions:
 
-- `safety`：`read`、`write` 或 `local`
-- `idempotency`：`idempotent` 或 `non_idempotent`
+- `safety`: `read`, `write`, or `local`
+- `idempotency`: `idempotent` or `non_idempotent`
 
-Agent 可以據此決定一個指令能不能在未經確認的情況下執行。
+An agent can use these to decide whether a command may run without confirmation.
 
-## Exit code
+## Exit codes
 
-| Code | 意義 |
+| Code | Meaning |
 | ---: | --- |
 | 0 | success |
-| 1 | 未預期的內部錯誤 |
+| 1 | unexpected internal failure |
 | 2 | usage / schema |
 | 3 | authentication |
 | 4 | forbidden |
@@ -83,10 +89,10 @@ Agent 可以據此決定一個指令能不能在未經確認的情況下執行�
 | 10 | confirmation required |
 | 11 | ambiguous commit |
 
-`11` 特別重要：它代表寫入請求**可能已經送達 Taiga**，但 CLI 無法確認結果。收到這個 code 時應該先查詢
-實際狀態，而不是直接重送。
+Code `11` matters most: it means the write **may have reached Taiga** but the CLI could not confirm
+the outcome. Query the real state before resending.
 
-## Dry run
+## Dry runs
 
 ```sh
 taiga issue edit 42 \
@@ -96,20 +102,21 @@ taiga issue edit 42 \
   --no-input
 ```
 
-Dry run 會實際連線 Taiga 查詢與解析資料（例如把 status 名稱解析成 ID、驗證 assignee 存在），因此能發現
-真正的設定錯誤，但保證不送出任何 POST、PATCH 或 DELETE。輸出包含 `would_write: true` 與
-`performed: false`。
+A dry run really does contact Taiga to query and resolve data — turning a status name into an ID,
+checking that an assignee exists — so it catches genuine configuration mistakes, while guaranteeing
+that no POST, PATCH, or DELETE is sent. The output carries `would_write: true` and
+`performed: false`.
 
-## 全域旗標
+## Global flags
 
-| 旗標 | 用途 |
+| Flag | Purpose |
 | --- | --- |
-| `--json` | 輸出版本化的 JSON contract |
-| `--fields` | 挑選 JSON 欄位（需搭配 `--json`） |
-| `--no-input` | 永不提示輸入，需要互動時直接失敗 |
-| `--quiet` / `-q` | 抑制非必要的人類輸出 |
-| `--verbose` / `-v` | 對 stderr 輸出去識別化的 HTTP 診斷 |
-| `--no-color` | 停用顏色（也遵守 `NO_COLOR` 環境變數） |
-| `--profile` | 指定 profile |
-| `--api-url` | 指定完整的 API base URL |
-| `--project` / `-p` | 指定專案 slug |
+| `--json` | Emit the versioned JSON contract |
+| `--fields` | Select JSON fields (requires `--json`) |
+| `--no-input` | Never prompt; fail instead of waiting |
+| `--quiet` / `-q` | Suppress non-essential human output |
+| `--verbose` / `-v` | Print redacted HTTP diagnostics to stderr |
+| `--no-color` | Disable color (also honours the `NO_COLOR` environment variable) |
+| `--profile` | Select the profile |
+| `--api-url` | Give the complete API base URL |
+| `--project` / `-p` | Select the project slug |

@@ -1,6 +1,8 @@
 # Members and Roles
 
-## Role
+***English** · [繁體中文](Members-and-Roles-zh-TW)*
+
+## Roles
 
 ```sh
 taiga role list
@@ -9,12 +11,13 @@ taiga role edit reviewer --permission view_us --permission comment_us
 taiga role delete reviewer --move-to ux --yes
 ```
 
-`--permission` 可重複指定，會**取代**該 role 既有的權限集合而不是累加。`--computable` 決定該 role 是否
-納入 story point 計算。
+`--permission` may be repeated. It **replaces** the role's permission set rather than adding to it.
+`--computable` controls whether the role counts towards story point totals.
 
-刪除仍有成員的 role 必須明確提供 `--move-to`，Taiga 會先把成員搬到目標 role 再刪除。
+Deleting a role that still has members requires an explicit `--move-to`; Taiga moves the members to
+the target role before deleting.
 
-## Member
+## Members
 
 ```sh
 taiga member list
@@ -23,7 +26,8 @@ taiga member edit alice@example.com --role ux --admin=false
 taiga member remove alice@example.com --yes
 ```
 
-`member add` 可以加入既有的 username 或 email；對於站台上不存在的 email，Taiga 會建立 invitation。
+`member add` accepts an existing username or email. For an email that does not exist on the site,
+Taiga creates an invitation instead.
 
-Taiga 會保護專案 owner 與最後一位 active admin，CLI 不會嘗試繞過這些限制 —— 遇到時會直接把 server 的
-`forbidden` 或 validation 回應呈現出來。
+Taiga protects the project owner and the last active admin. The CLI does not try to work around those
+rules — it surfaces the server's `forbidden` or validation response directly.
