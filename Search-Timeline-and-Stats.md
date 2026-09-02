@@ -5,9 +5,9 @@
 ## Search
 
 ```sh
-taiga search "token refresh"
-taiga search "login" --type issue
-taiga search "API tests" --type task --json --fields kind,ref,subject
+aihki search "token refresh"
+aihki search "login" --type issue
+aihki search "API tests" --type task --json --fields kind,ref,subject
 ```
 
 Search covers the currently selected project across epics, stories, tasks, issues, and wiki pages.
@@ -17,8 +17,8 @@ does not paginate around it.
 ## Timeline
 
 ```sh
-taiga timeline
-taiga timeline --only-relevant=false --page 2 --limit 50
+aihki timeline
+aihki timeline --only-relevant=false --page 2 --limit 50
 ```
 
 Uses the currently selected project and excludes low-signal change and delete events by default;
@@ -31,12 +31,12 @@ fields.
 ## Stats
 
 ```sh
-taiga stats project
-taiga stats issues example-project
-taiga stats members
-taiga stats sprint sprint-27
-taiga stats discover
-taiga stats system
+aihki stats project
+aihki stats issues example-project
+aihki stats members
+aihki stats sprint sprint-27
+aihki stats discover
+aihki stats system
 ```
 
 | Command | Contents |

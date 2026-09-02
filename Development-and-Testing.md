@@ -26,7 +26,7 @@ which is `test`, `test-race`, `lint`, and `build` together.
 make test-integration
 ```
 
-The harness brings up a real Taiga in a dedicated `taiga-cli-e2e` Compose project on
+The harness brings up a real Taiga in a dedicated `aihki-e2e` Compose project on
 `localhost:19000`, waits for the API, builds the CLI, and runs the tests behind the `integration`
 build tag, covering auth, projects, agile workflows, wiki, attachments, batch, stats, and
 export/import.
@@ -81,4 +81,4 @@ them unset — the default for a local build — skips signing entirely and keep
 reproducible. Signing only ever touches darwin targets.
 
 The full maintainer release process is in
-[RELEASING.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/RELEASING.md).
+[RELEASING.md](https://github.com/KoukeNeko/aihki/blob/main/RELEASING.md).

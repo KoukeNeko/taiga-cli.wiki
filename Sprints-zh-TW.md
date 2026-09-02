@@ -3,13 +3,13 @@
 *[English](Sprints) · **繁體中文***
 
 ```sh
-taiga sprint list --state open
-taiga sprint view sprint-27
-taiga sprint create --name "Sprint 27" --start 2026-09-01 --finish 2026-09-14
-taiga sprint edit sprint-27 --finish 2026-09-16
-taiga sprint close sprint-27
-taiga sprint reopen sprint-27
-taiga sprint delete sprint-27 --yes
+aihki sprint list --state open
+aihki sprint view sprint-27
+aihki sprint create --name "Sprint 27" --start 2026-09-01 --finish 2026-09-14
+aihki sprint edit sprint-27 --finish 2026-09-16
+aihki sprint close sprint-27
+aihki sprint reopen sprint-27
+aihki sprint delete sprint-27 --yes
 ```
 
 - 日期一律使用 `YYYY-MM-DD`。

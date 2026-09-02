@@ -6,12 +6,12 @@
 
 ```sh
 printf '%s\n' "First issue" "Second issue" > issues.txt
-taiga batch create issue issues.txt --sprint sprint-27 --dry-run --json
-taiga batch create issue issues.txt --sprint sprint-27 --yes --json
+aihki batch create issue issues.txt --sprint sprint-27 --dry-run --json
+aihki batch create issue issues.txt --sprint sprint-27 --yes --json
 
-cat stories.txt | taiga batch create story - --status New --yes
-taiga batch create task tasks.txt --story 51 --yes
-taiga batch create epic epics.txt --yes
+cat stories.txt | aihki batch create story - --status New --yes
+aihki batch create task tasks.txt --story 51 --yes
+aihki batch create epic epics.txt --yes
 ```
 
 Each non-blank line in the input file is one subject, up to **1000 items and 4 MiB**. Pass `-` to
@@ -33,9 +33,9 @@ blind resend cannot create duplicates. Non-interactive runs require `--yes`.
 ## Bulk move and reorder
 
 ```sh
-taiga batch move story --id 101,102 --sprint sprint-28 --yes
-taiga batch reorder story --view kanban --id 102,101 --status "In progress" --swimlane Backend --yes
-taiga batch reorder task --view taskboard --order 501=1 --order 502=2 --status "In progress" --yes
+aihki batch move story --id 101,102 --sprint sprint-28 --yes
+aihki batch reorder story --view kanban --id 102,101 --status "In progress" --swimlane Backend --yes
+aihki batch reorder task --view taskboard --order 501=1 --order 502=2 --status "In progress" --yes
 ```
 
 `batch move` and `batch reorder` support stories, tasks, and issues through Taiga's native bulk

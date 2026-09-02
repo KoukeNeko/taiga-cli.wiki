@@ -3,16 +3,16 @@
 *[English](Attachments) · **繁體中文***
 
 ```sh
-taiga attachment list issue 42
-taiga attachment add issue 42 ./error.log --description "Build failure"
-cat error.log | taiga attachment add issue 42 - --name error.log
-taiga attachment view issue 17
-taiga attachment download issue 17 --output ./error.log
-taiga attachment edit issue 17 --description "Resolved" --deprecated
-taiga attachment delete issue 17 --yes
+aihki attachment list issue 42
+aihki attachment add issue 42 ./error.log --description "Build failure"
+cat error.log | aihki attachment add issue 42 - --name error.log
+aihki attachment view issue 17
+aihki attachment download issue 17 --output ./error.log
+aihki attachment edit issue 17 --description "Resolved" --deprecated
+aihki attachment delete issue 17 --yes
 
-taiga attachment add epic 8 ./proposal.pdf
-taiga attachment add wiki api-guide ./diagram.png
+aihki attachment add epic 8 ./proposal.pdf
+aihki attachment add wiki api-guide ./diagram.png
 ```
 
 ## 支援的資源

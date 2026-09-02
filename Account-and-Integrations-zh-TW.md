@@ -5,10 +5,10 @@
 ## Notification
 
 ```sh
-taiga notification policy list --json
-taiga notification policy edit 17 --email involved --live all --web=true
-taiga notification web list --unread --json
-taiga notification web read --all
+aihki notification policy list --json
+aihki notification policy edit 17 --email involved --live all --web=true
+aihki notification web list --unread --json
+aihki notification web read --all
 ```
 
 Taiga 在列出 notification policy 時，會自動為既有的專案 membership 補建缺少的 policy。因此
@@ -18,9 +18,9 @@ Taiga 6 直接 POST 時遺失 `user_id` 的上游問題。
 ## Application 與 token
 
 ```sh
-taiga application list --json
-taiga application tokens --json
-taiga application revoke 9 --yes
+aihki application list --json
+aihki application tokens --json
+aihki application revoke 9 --yes
 ```
 
 `application list` 是從目前使用者已授權的 application token 去重列出應用程式，因為 Taiga 6 沒有提供
@@ -32,10 +32,10 @@ Application ID 是 UUID **字串**（不是整數）。Token 的 auth code、以
 ## User storage
 
 ```sh
-taiga storage list --json
-taiga storage set dashboard --value '{"compact":true}'
-taiga storage get dashboard --json
-taiga storage delete dashboard --yes
+aihki storage list --json
+aihki storage set dashboard --value '{"compact":true}'
+aihki storage get dashboard --json
+aihki storage delete dashboard --yes
 ```
 
 Storage key **不可包含 `.` 或 `/`** —— 這兩個字元由 Taiga 的 URL router 保留，使用它們會得到 server 端
@@ -44,9 +44,9 @@ Storage key **不可包含 `.` 或 `/`** —— 這兩個字元由 Taiga 的 URL
 ## 第三方 importer gateway
 
 ```sh
-taiga integration providers --json
-taiga integration call github list-projects --input ./github-import.json --json
-taiga integration call jira import-project --input ./jira-import.json --yes --json
+aihki integration providers --json
+aihki integration call github list-projects --input ./github-import.json --json
+aihki integration call jira import-project --input ./jira-import.json --yes --json
 ```
 
 支援 GitHub、GitLab、Jira、Trello、Asana 與 Pivotal 的 importer route。

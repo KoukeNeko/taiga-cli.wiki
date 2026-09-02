@@ -21,14 +21,14 @@ projects without switching first.
 ## Issues
 
 ```sh
-taiga issue list
-taiga issue view 42
-taiga issue create --subject "Fix token refresh" --type Bug
-taiga issue edit 42 --status "In progress"
-taiga issue assign 42 --to alice
-taiga issue comment 42 --body "Ready for verification"
-taiga issue close 42 --status Closed
-taiga issue delete 42 --yes
+aihki issue list
+aihki issue view 42
+aihki issue create --subject "Fix token refresh" --type Bug
+aihki issue edit 42 --status "In progress"
+aihki issue assign 42 --to alice
+aihki issue comment 42 --body "Ready for verification"
+aihki issue close 42 --status Closed
+aihki issue delete 42 --yes
 ```
 
 Status, priority, severity, and type are given by name and resolved to IDs. A name that matches
@@ -41,14 +41,14 @@ runs list the options and ask, while non-interactive runs require an explicit ch
 ## User stories
 
 ```sh
-taiga story list --sprint backlog
-taiga story view 51
-taiga story create --subject "Add refresh-token rotation"
-taiga story edit 51 --status "In progress"
-taiga story assign 51 --to alice --to bob
-taiga story move 51 --sprint sprint-27
-taiga story comment 51 --body "Ready for review"
-taiga story close 51 --status Closed
+aihki story list --sprint backlog
+aihki story view 51
+aihki story create --subject "Add refresh-token rotation"
+aihki story edit 51 --status "In progress"
+aihki story assign 51 --to alice --to bob
+aihki story move 51 --sprint sprint-27
+aihki story comment 51 --body "Ready for review"
+aihki story close 51 --status Closed
 ```
 
 `story` can also be written as `userstory` or `us`. Stories support multiple assignees, so `--to` may
@@ -57,18 +57,18 @@ be repeated. `story move --sprint backlog` returns the story to the backlog.
 ## Tasks
 
 ```sh
-taiga task list --story 51
-taiga task view 72
-taiga task create --story 51 --subject "Add API tests"
-taiga task edit 72 --status "In progress"
-taiga task assign 72 --to alice
-taiga task unassign 72
-taiga task comment 72 --body "Tests added"
-taiga task done 72 --status Closed
-taiga task reopen 72 --status New
-taiga task move 72 --story 51
-taiga task move 72 --sprint sprint-27
-taiga task move 72 --sprint backlog
+aihki task list --story 51
+aihki task view 72
+aihki task create --story 51 --subject "Add API tests"
+aihki task edit 72 --status "In progress"
+aihki task assign 72 --to alice
+aihki task unassign 72
+aihki task comment 72 --body "Tests added"
+aihki task done 72 --status Closed
+aihki task reopen 72 --status New
+aihki task move 72 --story 51
+aihki task move 72 --sprint sprint-27
+aihki task move 72 --sprint backlog
 ```
 
 A task does not have to belong to a story. When `--story` is given, the task inherits that story's
@@ -77,17 +77,17 @@ sprint; `--sprint backlog` clears both the parent story and the sprint.
 ## Epics
 
 ```sh
-taiga epic list
-taiga epic view 8
-taiga epic create --subject "Unify authentication"
-taiga epic edit 8 --status "In progress" --assignee alice
-taiga epic link 8 --story mobile-app#42
-taiga epic stories 8
-taiga epic unlink 8 --story mobile-app#42
-taiga epic watch 8
-taiga epic history 8 --type activity
-taiga epic close 8
-taiga epic delete 8 --yes
+aihki epic list
+aihki epic view 8
+aihki epic create --subject "Unify authentication"
+aihki epic edit 8 --status "In progress" --assignee alice
+aihki epic link 8 --story mobile-app#42
+aihki epic stories 8
+aihki epic unlink 8 --story mobile-app#42
+aihki epic watch 8
+aihki epic history 8 --type activity
+aihki epic close 8
+aihki epic delete 8 --yes
 ```
 
 Epics and stories have a **many-to-many** relationship. `link` and `unlink` accept a story ref or URL
@@ -103,18 +103,18 @@ code 6 — it does not merge automatically and does not overwrite anyone's chang
 To control this yourself, name the base version explicitly:
 
 ```sh
-taiga issue edit 42 --subject "New subject" --base-version 7
+aihki issue edit 42 --subject "New subject" --base-version 7
 ```
 
 ## Watching, voting, and participants
 
 ```sh
-taiga issue watch 42
-taiga issue unwatch 42
-taiga issue watchers 42
-taiga issue vote 42
-taiga issue unvote 42
-taiga issue voters 42
+aihki issue watch 42
+aihki issue unwatch 42
+aihki issue watchers 42
+aihki issue vote 42
+aihki issue unvote 42
+aihki issue voters 42
 ```
 
 - Watch, unwatch, and watcher lists work for issues, stories, tasks, epics, and wiki pages.
@@ -124,10 +124,10 @@ taiga issue voters 42
 ## History
 
 ```sh
-taiga issue history 42
-taiga issue history 42 --type comment
-taiga story history 51 --type activity
-taiga task history 72 --page 2 --limit 20
+aihki issue history 42
+aihki issue history 42 --type comment
+aihki story history 51 --type activity
+aihki task history 72 --page 2 --limit 20
 ```
 
 `--type` accepts `all`, `activity`, and `comment`.
@@ -135,10 +135,10 @@ taiga task history 72 --page 2 --limit 20
 ## Editing and restoring comments
 
 ```sh
-taiga comment edit issue 42 <history-id> --body "Corrected comment"
-taiga comment delete issue 42 <history-id> --yes
-taiga comment undelete issue 42 <history-id>
-taiga comment versions issue 42 <history-id>
+aihki comment edit issue 42 <history-id> --body "Corrected comment"
+aihki comment delete issue 42 <history-id> --yes
+aihki comment undelete issue 42 <history-id>
+aihki comment versions issue 42 <history-id>
 ```
 
 Comments are addressed by history entry ID, which you can obtain from `history --type comment`. After

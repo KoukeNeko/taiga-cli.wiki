@@ -1,10 +1,10 @@
-# Taiga CLI Handbook
+# Aihki Handbook
 
 ***English** · [繁體中文](Home-zh-TW)*
 
 An independent command-line client for [Taiga 6](https://taiga.io/), written in Go and not affiliated with the Taiga project. This handbook is the full command
 reference; for the project overview, design principles, and build instructions see the
-[README](https://github.com/KoukeNeko/Taiga-CLI).
+[README](https://github.com/KoukeNeko/aihki).
 
 ## Start here
 
@@ -42,7 +42,7 @@ reference; for the project overview, design principles, and build instructions s
 ## Shared conventions
 
 - Work items accept a bare ref, a `project#ref` pair, or a Taiga URL.
-- Commands that need a project fall back through `--project`, `TAIGA_PROJECT`, Git-local settings,
+- Commands that need a project fall back through `--project`, `AIHKI_PROJECT`, Git-local settings,
   and the profile default, in that order.
 - Destructive actions require `--yes` when there is no terminal.
 - Almost every write command offers `--dry-run`, which resolves and validates without sending any

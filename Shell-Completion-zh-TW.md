@@ -3,14 +3,14 @@
 *[English](Shell-Completion) · **繁體中文***
 
 ```sh
-taiga completion bash
-taiga completion zsh
-taiga completion fish
-taiga completion powershell
+aihki completion bash
+aihki completion zsh
+aihki completion fish
+aihki completion powershell
 ```
 
 把輸出寫進對應 shell 的 completion 目錄即可啟用；具體路徑見
-[INSTALL.zh-TW.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/INSTALL.zh-TW.md)。
+[INSTALL.zh-TW.md](https://github.com/KoukeNeko/aihki/blob/main/INSTALL.zh-TW.md)。
 
 ## 動態候選
 

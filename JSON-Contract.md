@@ -10,7 +10,7 @@ The CLI **never** changes its output format just because the output was piped. M
 output requires `--json`:
 
 ```sh
-taiga issue view example-project#42 \
+aihki issue view example-project#42 \
   --json \
   --fields id,ref,subject,status,version \
   --no-input
@@ -60,8 +60,8 @@ migration notes in the release.
 ## Schema descriptors
 
 ```sh
-taiga schema issue view --json
-taiga schema --json
+aihki schema issue view --json
+aihki schema --json
 ```
 
 Each command's descriptor carries input and output JSON Schema (draft 2020-12) plus two annotations
@@ -95,7 +95,7 @@ the outcome. Query the real state before resending.
 ## Dry runs
 
 ```sh
-taiga issue edit 42 \
+aihki issue edit 42 \
   --subject "New subject" \
   --dry-run \
   --json \

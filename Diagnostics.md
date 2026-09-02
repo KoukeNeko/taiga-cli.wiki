@@ -5,9 +5,9 @@
 ## doctor
 
 ```sh
-taiga doctor
-taiga doctor --host http://localhost:9000/taiga/
-taiga doctor --api-url http://localhost:9000/taiga/api/v1/ --json
+aihki doctor
+aihki doctor --host http://localhost:9000/taiga/
+aihki doctor --api-url http://localhost:9000/taiga/api/v1/ --json
 ```
 
 Four checks run in order:
@@ -27,8 +27,8 @@ than `error`. No token appears in the output.
 ## Shareable diagnostic bundles
 
 ```sh
-taiga doctor bundle ./taiga-diagnostics.zip --json
-taiga doctor bundle ./taiga-diagnostics.zip --force
+aihki doctor bundle ./taiga-diagnostics.zip --json
+aihki doctor bundle ./taiga-diagnostics.zip --force
 ```
 
 Produces a zip you can paste into an issue without worrying, holding four JSON files:

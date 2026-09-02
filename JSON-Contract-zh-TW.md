@@ -9,7 +9,7 @@
 CLI **不會**因為輸出被 pipe 就自動改變格式。要機器可讀的輸出必須明確加上 `--json`：
 
 ```sh
-taiga issue view example-project#42 \
+aihki issue view example-project#42 \
   --json \
   --fields id,ref,subject,status,version \
   --no-input
@@ -56,8 +56,8 @@ taiga issue view example-project#42 \
 ## Schema descriptor
 
 ```sh
-taiga schema issue view --json
-taiga schema --json
+aihki schema issue view --json
+aihki schema --json
 ```
 
 每個指令的 descriptor 包含 input 與 output 的 JSON Schema（draft 2020-12），以及兩個給自動化判斷用的
@@ -91,7 +91,7 @@ Agent 可以據此決定一個指令能不能在未經確認的情況下執行�
 ## Dry run
 
 ```sh
-taiga issue edit 42 \
+aihki issue edit 42 \
   --subject "New subject" \
   --dry-run \
   --json \

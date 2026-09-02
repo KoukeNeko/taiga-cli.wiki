@@ -8,7 +8,7 @@ Requires Go 1.25 or newer.
 
 ```sh
 make build
-./bin/taiga version
+./bin/aihki version
 ```
 
 Install into `~/.local/bin`:
@@ -23,14 +23,14 @@ Choose your own location:
 make install PREFIX=/usr/local
 ```
 
-`taiga version` reports the version, commit, build time, and platform; add `--json` for structured
+`aihki version` reports the version, commit, build time, and platform; add `--json` for structured
 output.
 
 ## Release archives
 
 Downloads, SHA-256 checksum verification, shell completion setup, and upgrade steps for published
 release archives are documented in
-[INSTALL.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/INSTALL.md).
+[INSTALL.md](https://github.com/KoukeNeko/aihki/blob/main/INSTALL.md).
 
 Each release ships archives for six platforms, completions for four shells, a `SHA256SUMS` file, and
 an SPDX 2.3 SBOM. The same source, Go toolchain, version, commit, and `SOURCE_DATE_EPOCH` produce
@@ -46,13 +46,13 @@ configured is reproducible.
 Released macOS binaries are signed and notarized, so they run without extra steps:
 
 ```sh
-codesign --verify --strict --verbose=2 ./taiga
-spctl -a -vvv -t install ./taiga
+codesign --verify --strict --verbose=2 ./aihki
+spctl -a -vvv -t install ./aihki
 ```
 
 A notarization ticket cannot be stapled to a bare executable, so Gatekeeper resolves it online. A
 first run with no network at all can still be blocked; reconnect and run it again, or clear the
-quarantine attribute with `xattr -d com.apple.quarantine ./taiga`. Files fetched with `curl` or
+quarantine attribute with `xattr -d com.apple.quarantine ./aihki`. Files fetched with `curl` or
 `wget` are never quarantined in the first place.
 
 ## Rebuilding release artifacts yourself
@@ -70,4 +70,4 @@ Output lands in `dist/v0.1.0/`.
 
 macOS, Linux, and Windows on `amd64` and `arm64`, all built with `CGO_ENABLED=0`. Verified Taiga
 versions and login methods are listed in
-[COMPATIBILITY.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/COMPATIBILITY.md).
+[COMPATIBILITY.md](https://github.com/KoukeNeko/aihki/blob/main/COMPATIBILITY.md).

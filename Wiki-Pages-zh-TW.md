@@ -5,14 +5,14 @@
 ## Wiki page
 
 ```sh
-taiga wiki list
-taiga wiki view api-guide
-taiga wiki create --slug api-guide --body-file guide.md
-printf '%s\n' '# Updated guide' | taiga wiki edit api-guide --body-file -
-taiga wiki watch api-guide
-taiga wiki unwatch api-guide
-taiga wiki history api-guide --type activity
-taiga wiki delete api-guide --yes
+aihki wiki list
+aihki wiki view api-guide
+aihki wiki create --slug api-guide --body-file guide.md
+printf '%s\n' '# Updated guide' | aihki wiki edit api-guide --body-file -
+aihki wiki watch api-guide
+aihki wiki unwatch api-guide
+aihki wiki history api-guide --type activity
+aihki wiki delete api-guide --yes
 ```
 
 Wiki identifier 支援裸 slug、`project#slug` 與 Taiga 的 Wiki 網址。
@@ -23,10 +23,10 @@ Wiki identifier 支援裸 slug、`project#slug` 與 Taiga 的 Wiki 網址。
 ## Navigation link
 
 ```sh
-taiga wiki-link list
-taiga wiki-link create --title "API Guide"
-taiga wiki-link edit api-guide --title "Public API Guide"
-taiga wiki-link delete api-guide --yes
+aihki wiki-link list
+aihki wiki-link create --title "API Guide"
+aihki wiki-link edit api-guide --title "Public API Guide"
+aihki wiki-link delete api-guide --yes
 ```
 
 Taiga 由 title 產生 immutable 的 `href`，之後改 title 不會改變 href。建立 link 時，在權限允許的情況下

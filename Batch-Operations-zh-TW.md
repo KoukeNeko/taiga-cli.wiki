@@ -6,12 +6,12 @@
 
 ```sh
 printf '%s\n' "First issue" "Second issue" > issues.txt
-taiga batch create issue issues.txt --sprint sprint-27 --dry-run --json
-taiga batch create issue issues.txt --sprint sprint-27 --yes --json
+aihki batch create issue issues.txt --sprint sprint-27 --dry-run --json
+aihki batch create issue issues.txt --sprint sprint-27 --yes --json
 
-cat stories.txt | taiga batch create story - --status New --yes
-taiga batch create task tasks.txt --story 51 --yes
-taiga batch create epic epics.txt --yes
+cat stories.txt | aihki batch create story - --status New --yes
+aihki batch create task tasks.txt --story 51 --yes
+aihki batch create epic epics.txt --yes
 ```
 
 輸入檔中每一個非空白行是一個 subject，上限 **1000 筆與 4 MiB**。用 `-` 可從 stdin 讀取。
@@ -30,9 +30,9 @@ CLI 在收到成功回應後會核對回傳的筆數。若數量與送出的不�
 ## 批次搬移與排序
 
 ```sh
-taiga batch move story --id 101,102 --sprint sprint-28 --yes
-taiga batch reorder story --view kanban --id 102,101 --status "In progress" --swimlane Backend --yes
-taiga batch reorder task --view taskboard --order 501=1 --order 502=2 --status "In progress" --yes
+aihki batch move story --id 101,102 --sprint sprint-28 --yes
+aihki batch reorder story --view kanban --id 102,101 --status "In progress" --swimlane Backend --yes
+aihki batch reorder task --view taskboard --order 501=1 --order 502=2 --status "In progress" --yes
 ```
 
 `batch move` 與 `batch reorder` 支援 story、task 與 issue，使用 Taiga 的原生 bulk endpoint。

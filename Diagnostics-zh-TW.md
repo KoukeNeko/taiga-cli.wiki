@@ -5,9 +5,9 @@
 ## doctor
 
 ```sh
-taiga doctor
-taiga doctor --host http://localhost:9000/taiga/
-taiga doctor --api-url http://localhost:9000/taiga/api/v1/ --json
+aihki doctor
+aihki doctor --host http://localhost:9000/taiga/
+aihki doctor --api-url http://localhost:9000/taiga/api/v1/ --json
 ```
 
 依序檢查四件事：
@@ -26,8 +26,8 @@ taiga doctor --api-url http://localhost:9000/taiga/api/v1/ --json
 ## 可分享的診斷包
 
 ```sh
-taiga doctor bundle ./taiga-diagnostics.zip --json
-taiga doctor bundle ./taiga-diagnostics.zip --force
+aihki doctor bundle ./taiga-diagnostics.zip --json
+aihki doctor bundle ./taiga-diagnostics.zip --force
 ```
 
 產生一份可以安心貼進 issue 的 zip，內含四個 JSON 檔：

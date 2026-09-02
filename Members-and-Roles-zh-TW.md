@@ -5,10 +5,10 @@
 ## Role
 
 ```sh
-taiga role list
-taiga role create --name Reviewer --computable=false
-taiga role edit reviewer --permission view_us --permission comment_us
-taiga role delete reviewer --move-to ux --yes
+aihki role list
+aihki role create --name Reviewer --computable=false
+aihki role edit reviewer --permission view_us --permission comment_us
+aihki role delete reviewer --move-to ux --yes
 ```
 
 `--permission` 可重複指定，會**取代**該 role 既有的權限集合而不是累加。`--computable` 決定該 role 是否
@@ -19,10 +19,10 @@ taiga role delete reviewer --move-to ux --yes
 ## Member
 
 ```sh
-taiga member list
-taiga member add alice@example.com --role reviewer
-taiga member edit alice@example.com --role ux --admin=false
-taiga member remove alice@example.com --yes
+aihki member list
+aihki member add alice@example.com --role reviewer
+aihki member edit alice@example.com --role ux --admin=false
+aihki member remove alice@example.com --yes
 ```
 
 `member add` 可以加入既有的 username 或 email；對於站台上不存在的 email，Taiga 會建立 invitation。
