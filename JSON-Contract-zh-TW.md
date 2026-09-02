@@ -70,21 +70,21 @@ Agent 可以據此決定一個指令能不能在未經確認的情況下執行�
 
 ## Exit code
 
-| Code | 意義 |
-| ---: | --- |
-| 0 | success |
-| 1 | 未預期的內部錯誤 |
-| 2 | usage / schema |
-| 3 | authentication |
-| 4 | forbidden |
-| 5 | not found |
-| 6 | OCC conflict |
-| 7 | validation / ambiguity |
-| 8 | throttled |
-| 9 | transport / upstream |
-| 10 | confirmation required |
-| 11 | ambiguous commit |
-| 130 | 在完成前被中斷 |
+| Code | Meaning | 意義 |
+| ---: | --- | --- |
+| 0 | success | 成功 |
+| 1 | unexpected internal failure | 未預期的內部錯誤 |
+| 2 | usage / schema | 用法或 schema 錯誤 |
+| 3 | authentication | 認證失敗 |
+| 4 | forbidden | 權限不足 |
+| 5 | not found | 找不到目標 |
+| 6 | OCC conflict | 樂觀鎖衝突 |
+| 7 | validation / ambiguity | 驗證失敗或指涉不明確 |
+| 8 | throttled | 被限流 |
+| 9 | transport / upstream | 傳輸或上游錯誤 |
+| 10 | confirmation required | 需要確認 |
+| 11 | ambiguous commit | 提交結果不明 |
+| 130 | interrupted before finishing | 在完成前被中斷 |
 
 `11` 特別重要：它代表寫入請求**可能已經送達 Taiga**，但 CLI 無法確認結果。收到這個 code 時應該先查詢
 實際狀態，而不是直接重送。
