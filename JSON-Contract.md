@@ -88,9 +88,15 @@ An agent can use these to decide whether a command may run without confirmation.
 | 9 | transport / upstream |
 | 10 | confirmation required |
 | 11 | ambiguous commit |
+| 130 | interrupted before finishing |
 
 Code `11` matters most: it means the write **may have reached Taiga** but the CLI could not confirm
 the outcome. Query the real state before resending.
+
+Code `130` follows the shell convention of 128 plus the signal number rather than taking a place in
+the table above, because stopping a command is a decision rather than a way it failed. It carries the
+contract code `interrupted`, or `timeout` when a deadline ran out. An interrupt that stopped a write
+in flight reports `11` instead, because Taiga does not undo a write when the client stops listening.
 
 ## Dry runs
 
