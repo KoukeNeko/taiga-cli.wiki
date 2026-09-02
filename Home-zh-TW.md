@@ -26,6 +26,7 @@
 | [Metadata and Custom Fields](Metadata-and-Custom-Fields-zh-TW) | `metadata`、`custom-field`、`due-date`、`swimlane`、`tag` |
 | [Search, Timeline and Stats](Search-Timeline-and-Stats-zh-TW) | `search`、`timeline`、`stats` |
 | [Batch Operations](Batch-Operations-zh-TW) | `batch` |
+| [自動化實例](Automation-Recipes-zh-TW) | CI、shell 與 agent 的可執行範例 |
 | [Webhooks](Webhooks-zh-TW) | `webhook` |
 | [Account and Integrations](Account-and-Integrations-zh-TW) | `notification`、`application`、`storage`、`integration` |
 

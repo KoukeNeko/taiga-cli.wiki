@@ -27,6 +27,7 @@ reference; for the project overview, design principles, and build instructions s
 | [Metadata and Custom Fields](Metadata-and-Custom-Fields) | `metadata`, `custom-field`, `due-date`, `swimlane`, `tag` |
 | [Search, Timeline and Stats](Search-Timeline-and-Stats) | `search`, `timeline`, `stats` |
 | [Batch Operations](Batch-Operations) | `batch` |
+| [Automation Recipes](Automation-Recipes) | Worked examples for CI, shell and agents |
 | [Webhooks](Webhooks) | `webhook` |
 | [Account and Integrations](Account-and-Integrations) | `notification`, `application`, `storage`, `integration` |
 

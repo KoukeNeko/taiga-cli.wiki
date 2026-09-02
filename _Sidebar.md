@@ -15,6 +15,7 @@
 - [Metadata and Custom Fields](Metadata-and-Custom-Fields)
 - [Search, Timeline and Stats](Search-Timeline-and-Stats)
 - [Batch Operations](Batch-Operations)
+- [Automation Recipes](Automation-Recipes)
 - [Webhooks](Webhooks)
 - [Account and Integrations](Account-and-Integrations)
 
