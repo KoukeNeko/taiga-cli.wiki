@@ -158,3 +158,44 @@ fi
 
 明確傳入 `--base-version` 是在表達意圖：這個變更要套用在版本 7 上，否則就拒絕。不指定時指令會自己讀取
 目前版本 —— 那通常是人想要的行為，但很少是無人監督的 agent 該依賴的。
+
+## 4. 並行編輯實際會發生什麼
+
+以下逐字紀錄是真的，對著 Taiga 6.10.2 伺服器、由兩個行為者編輯同一張 issue 抓下來的。它重要是因為
+Taiga 是**逐欄位**比對版本 —— 比鎖定寬鬆，而且很容易被想成別的樣子。
+
+### 不同欄位：兩邊都生效
+
+```console
+$ aihki issue view 4 --json --fields ref,subject,status,version
+{"data":{"ref":4,"status":"New","subject":"Refresh tokens on 401","version":1},"meta":{"contract":1}}
+
+# 此時另一人在網頁 UI 改了 subject
+
+$ aihki issue edit 4 --status "In progress" --base-version 1
+Updated issue atlas-commerce#4: Refresh tokens on 401 and 403 (version 3)
+$ echo $?
+0
+```
+
+這次寫入以版本 1 為基礎卻仍然成功，因為對方動的是 `subject`，而這個指令動的是 `status`。對方的文字保留、
+這次的狀態變更生效，版本前進了兩次。
+
+### 相同欄位：寫入被拒絕
+
+```console
+# 另一人先把 status 改成 In progress
+
+$ aihki issue edit 5 --status Closed --base-version 1
+Error: version: The version doesn't match with the current one
+$ echo $?
+6
+```
+
+```console
+$ aihki --json issue edit 5 --status Closed --base-version 1
+{"error":{"code":"occ_conflict","message":"version: The version doesn't match with the current one","retryable":false,"details":{"version":"The version doesn't match with the current one"},"upstream_status":400},"meta":{"contract":1}}
+```
+
+沒有任何東西被覆寫，也沒有任何重試。對腳本而言，面對 exit 6 的正確反應是重新讀取該筆資料再做決定 ——
+對方的值很可能才是對的。

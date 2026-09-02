@@ -27,6 +27,7 @@
 | [Search, Timeline and Stats](Search-Timeline-and-Stats-zh-TW) | `search`、`timeline`、`stats` |
 | [Batch Operations](Batch-Operations-zh-TW) | `batch` |
 | [自動化實例](Automation-Recipes-zh-TW) | CI、shell 與 agent 的可執行範例 |
+| [其他選擇](Alternatives-zh-TW) | curl、其他 Taiga CLI、MCP，以及不該用它的時候 |
 | [Webhooks](Webhooks-zh-TW) | `webhook` |
 | [Account and Integrations](Account-and-Integrations-zh-TW) | `notification`、`application`、`storage`、`integration` |
 

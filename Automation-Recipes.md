@@ -166,3 +166,46 @@ fi
 Passing `--base-version` makes the intent explicit: apply this change to version 7 or refuse. Without
 it the command reads the current version itself, which is usually what a human wants and rarely what
 an unattended agent should rely on.
+
+## 4. What a concurrent edit actually does
+
+The transcripts below are real, captured against a Taiga 6.10.2 server with two actors editing the
+same issue. They matter because Taiga compares the version **per field**, which is less restrictive
+than a lock and easy to assume wrongly.
+
+### Different fields: both edits land
+
+```console
+$ aihki issue view 4 --json --fields ref,subject,status,version
+{"data":{"ref":4,"status":"New","subject":"Refresh tokens on 401","version":1},"meta":{"contract":1}}
+
+# meanwhile, someone edits the subject in the web UI
+
+$ aihki issue edit 4 --status "In progress" --base-version 1
+Updated issue atlas-commerce#4: Refresh tokens on 401 and 403 (version 3)
+$ echo $?
+0
+```
+
+The write was based on version 1 and still succeeded, because the other person touched `subject`
+while this command touched `status`. Their wording survives, this status change lands, and the
+version has advanced twice.
+
+### The same field: the write is refused
+
+```console
+# someone sets the status to "In progress" first
+
+$ aihki issue edit 5 --status Closed --base-version 1
+Error: version: The version doesn't match with the current one
+$ echo $?
+6
+```
+
+```console
+$ aihki --json issue edit 5 --status Closed --base-version 1
+{"error":{"code":"occ_conflict","message":"version: The version doesn't match with the current one","retryable":false,"details":{"version":"The version doesn't match with the current one"},"upstream_status":400},"meta":{"contract":1}}
+```
+
+Nothing was overwritten and nothing was retried. For a script the correct response to exit 6 is to
+re-read the record and decide, because the other value may well be the right one.

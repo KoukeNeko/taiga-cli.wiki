@@ -96,9 +96,17 @@ story's other epic links.
 
 ## Optimistic concurrency and `--base-version`
 
-Every edit command reads the current `version` before sending its PATCH. If someone else changed the
-same record in between, Taiga rejects the write, and the CLI reports `occ_conflict` and exits with
-code 6 — it does not merge automatically and does not overwrite anyone's changes.
+Every edit command reads the current `version` before sending its PATCH. Taiga compares that version
+per field, which produces two different outcomes worth knowing:
+
+- Someone changed a **different** field in the meantime: both edits land, and the version advances
+  past yours. Nothing is lost.
+- Someone changed the **same** field you are changing: the write is refused, the CLI reports
+  `occ_conflict` and exits with code 6, and their value stays.
+
+So the guarantee is not a lock on the whole record; it is that you cannot silently overwrite a field
+somebody else has just set. [Automation Recipes](Automation-Recipes) shows both outcomes against a
+real server.
 
 To control this yourself, name the base version explicitly:
 

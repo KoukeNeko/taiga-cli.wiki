@@ -16,6 +16,7 @@
 - [Search, Timeline and Stats](Search-Timeline-and-Stats)
 - [Batch Operations](Batch-Operations)
 - [Automation Recipes](Automation-Recipes)
+- [Alternatives](Alternatives)
 - [Webhooks](Webhooks)
 - [Account and Integrations](Account-and-Integrations)
 

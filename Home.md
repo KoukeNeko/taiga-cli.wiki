@@ -28,6 +28,7 @@ reference; for the project overview, design principles, and build instructions s
 | [Search, Timeline and Stats](Search-Timeline-and-Stats) | `search`, `timeline`, `stats` |
 | [Batch Operations](Batch-Operations) | `batch` |
 | [Automation Recipes](Automation-Recipes) | Worked examples for CI, shell and agents |
+| [Alternatives](Alternatives) | curl, other Taiga CLIs, MCP, and when not to use this |
 | [Webhooks](Webhooks) | `webhook` |
 | [Account and Integrations](Account-and-Integrations) | `notification`, `application`, `storage`, `integration` |
 
