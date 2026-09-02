@@ -2,7 +2,7 @@
 
 *[English](Home) · **繁體中文***
 
-以 Go 實作的 [Taiga 6](https://taiga.io/) 命令列工具。本手冊是完整的指令參考；專案概觀、設計原則與
+以 Go 實作的 [Taiga 6](https://taiga.io/) 獨立命令列客戶端，與 Taiga 專案並無隸屬關係。本手冊是完整的指令參考；專案概觀、設計原則與
 建置方式見 [README](https://github.com/KoukeNeko/Taiga-CLI)。
 
 ## 從這裡開始

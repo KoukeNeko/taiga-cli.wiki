@@ -2,7 +2,7 @@
 
 ***English** · [繁體中文](Home-zh-TW)*
 
-A [Taiga 6](https://taiga.io/) command line tool written in Go. This handbook is the full command
+An independent command-line client for [Taiga 6](https://taiga.io/), written in Go and not affiliated with the Taiga project. This handbook is the full command
 reference; for the project overview, design principles, and build instructions see the
 [README](https://github.com/KoukeNeko/Taiga-CLI).
 
