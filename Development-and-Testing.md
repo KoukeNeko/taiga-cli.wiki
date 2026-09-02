@@ -75,5 +75,10 @@ This produces archives for six platforms, completions for four shells, `SHA256SU
 SBOM under `dist/<version>/`. CI rebuilds the Linux archive and compares it byte for byte to prove
 reproducibility.
 
+Release builds additionally sign and notarize the macOS binaries, which the packaging tool accepts
+through `SIGN_IDENTITY`, `SIGN_KEYCHAIN`, `NOTARY_KEY`, `NOTARY_KEY_ID`, and `NOTARY_ISSUER`. Leaving
+them unset — the default for a local build — skips signing entirely and keeps every archive
+reproducible. Signing only ever touches darwin targets.
+
 The full maintainer release process is in
 [RELEASING.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/RELEASING.md).

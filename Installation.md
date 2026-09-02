@@ -32,10 +32,28 @@ Downloads, SHA-256 checksum verification, shell completion setup, and upgrade st
 release archives are documented in
 [INSTALL.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/INSTALL.md).
 
-Each release ships deterministic archives for six platforms, completions for four shells, a
-`SHA256SUMS` file, and an SPDX 2.3 SBOM. The same source, Go toolchain, version, commit, and
-`SOURCE_DATE_EPOCH` produce byte-identical archives, so a third party can rebuild and compare
-independently.
+Each release ships archives for six platforms, completions for four shells, a `SHA256SUMS` file, and
+an SPDX 2.3 SBOM. The same source, Go toolchain, version, commit, and `SOURCE_DATE_EPOCH` produce
+byte-identical Linux and Windows archives, so a third party can rebuild and compare independently.
+
+macOS archives are the exception. Their binaries are signed with a Developer ID certificate and
+notarized by Apple, and notarization requires a secure timestamp, so the signature can never
+reproduce. Everything else about them is built identically, and a local rebuild without signing
+configured is reproducible.
+
+## macOS Gatekeeper
+
+Released macOS binaries are signed and notarized, so they run without extra steps:
+
+```sh
+codesign --verify --strict --verbose=2 ./taiga
+spctl -a -vvv -t install ./taiga
+```
+
+A notarization ticket cannot be stapled to a bare executable, so Gatekeeper resolves it online. A
+first run with no network at all can still be blocked; reconnect and run it again, or clear the
+quarantine attribute with `xattr -d com.apple.quarantine ./taiga`. Files fetched with `curl` or
+`wget` are never quarantined in the first place.
 
 ## Rebuilding release artifacts yourself
 

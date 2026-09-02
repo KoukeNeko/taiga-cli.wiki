@@ -70,5 +70,9 @@ make release \
 產生六個平台的 archive、四種 shell completion、`SHA256SUMS` 與 SPDX 2.3 SBOM，輸出在 `dist/<version>/`。
 CI 會重建 Linux archive 並逐位元比對，確保可重現性。
 
+Release build 另外會簽署並 notarize macOS binary，打包工具透過 `SIGN_IDENTITY`、`SIGN_KEYCHAIN`、
+`NOTARY_KEY`、`NOTARY_KEY_ID`、`NOTARY_ISSUER` 接收設定。不指定這些變數時（本機建置的預設）會完全跳過
+簽署，所有 archive 維持可重現。簽署只作用於 darwin 目標。
+
 維護者的完整發布流程見
 [RELEASING.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/RELEASING.md)。

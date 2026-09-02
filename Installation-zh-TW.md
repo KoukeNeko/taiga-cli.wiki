@@ -28,11 +28,27 @@ make install PREFIX=/usr/local
 ## Release archive
 
 正式 release archive 的下載、SHA-256 checksum 驗證、shell completion 安裝與升級步驟，見 repository 中的
-[INSTALL.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/INSTALL.md)。
+[INSTALL.zh-TW.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/INSTALL.zh-TW.md)。
 
-每個 release 包含六個平台的 deterministic archive、四種 shell completion、`SHA256SUMS` 與一份
-SPDX 2.3 SBOM。相同的 source、Go toolchain、version、commit 與 `SOURCE_DATE_EPOCH` 會產生位元完全相同的
-archive，因此第三方可以獨立重建並比對。
+每個 release 包含六個平台的 archive、四種 shell completion、`SHA256SUMS` 與一份 SPDX 2.3 SBOM。
+相同的 source、Go toolchain、version、commit 與 `SOURCE_DATE_EPOCH` 會產生位元完全相同的 **Linux 與
+Windows** archive，因此第三方可以獨立重建並比對。
+
+macOS 是例外：其 binary 以 Developer ID 憑證簽署並經 Apple notarization，而 notarization 要求安全時間戳，
+因此簽章無法重現。除簽章外其餘建置方式完全相同；本機未設定簽署時重建 darwin archive 仍是可重現的。
+
+## macOS Gatekeeper
+
+Release 的 macOS binary 已簽署並通過 notarization，直接執行即可：
+
+```sh
+codesign --verify --strict --verbose=2 ./taiga
+spctl -a -vvv -t install ./taiga
+```
+
+Notarization ticket 無法 staple 到裸執行檔，Gatekeeper 會線上查驗。首次執行若完全沒有網路仍可能被擋，
+連網後重試即可，或用 `xattr -d com.apple.quarantine ./taiga` 移除隔離屬性。以 `curl`／`wget` 下載的
+檔案本來就不會被加上隔離屬性。
 
 ## 自行重建 release artifacts
 
@@ -48,4 +64,4 @@ make release \
 ## 支援平台
 
 macOS、Linux、Windows 的 `amd64` 與 `arm64`，全部以 `CGO_ENABLED=0` 建置。已驗證的 Taiga 版本與登入方式
-見 [COMPATIBILITY.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/COMPATIBILITY.md)。
+見 [COMPATIBILITY.zh-TW.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/COMPATIBILITY.zh-TW.md)。

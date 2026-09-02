@@ -10,7 +10,7 @@ taiga completion powershell
 ```
 
 把輸出寫進對應 shell 的 completion 目錄即可啟用；具體路徑見
-[INSTALL.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/INSTALL.md)。
+[INSTALL.zh-TW.md](https://github.com/KoukeNeko/Taiga-CLI/blob/main/INSTALL.zh-TW.md)。
 
 ## 動態候選
 
