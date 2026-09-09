@@ -14,7 +14,7 @@ brew install koukeneko/tap/taiga
 
 ```powershell
 scoop bucket add koukeneko https://github.com/KoukeNeko/scoop-bucket
-scoop install taiga
+scoop install koukeneko/taiga-cli
 ```
 
 On Debian/Ubuntu or Fedora/RHEL, install from the signed APT/DNF repository so `apt upgrade` / `dnf upgrade` keeps `taiga` current.

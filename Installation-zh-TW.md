@@ -14,7 +14,7 @@ Windows 用 [Scoop](https://scoop.sh)：
 
 ```powershell
 scoop bucket add koukeneko https://github.com/KoukeNeko/scoop-bucket
-scoop install taiga
+scoop install koukeneko/taiga-cli
 ```
 
 Debian/Ubuntu 或 Fedora/RHEL，建議從簽章的 APT/DNF 倉庫安裝，`apt upgrade` / `dnf upgrade` 會自動更新。
