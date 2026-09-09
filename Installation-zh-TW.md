@@ -2,6 +2,23 @@
 
 *[English](Installation) · **繁體中文***
 
+## 套件管理器
+
+macOS 與 Linux 用 Homebrew：
+
+```sh
+brew install koukeneko/tap/taiga
+```
+
+Windows 用 [Scoop](https://scoop.sh)：
+
+```powershell
+scoop bucket add koukeneko https://github.com/KoukeNeko/scoop-bucket
+scoop install taiga
+```
+
+安裝腳本、release archive、升級與解除安裝指令見 [INSTALL.zh-TW.md](https://github.com/KoukeNeko/taiga-cli/blob/main/INSTALL.zh-TW.md)。
+
 ## 從原始碼建置
 
 需要 Go 1.25 或更新版本。

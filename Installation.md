@@ -2,6 +2,23 @@
 
 ***English** · [繁體中文](Installation-zh-TW)*
 
+## Package managers
+
+Homebrew, on macOS and Linux:
+
+```sh
+brew install koukeneko/tap/taiga
+```
+
+[Scoop](https://scoop.sh), on Windows:
+
+```powershell
+scoop bucket add koukeneko https://github.com/KoukeNeko/scoop-bucket
+scoop install taiga
+```
+
+See [INSTALL.md](https://github.com/KoukeNeko/taiga-cli/blob/main/INSTALL.md) for the install scripts, release archives, and upgrade and uninstall commands.
+
 ## Building from source
 
 Requires Go 1.25 or newer.
