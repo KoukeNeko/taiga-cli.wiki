@@ -17,14 +17,14 @@ scoop bucket add koukeneko https://github.com/KoukeNeko/scoop-bucket
 scoop install taiga
 ```
 
-Debian/Ubuntu 或 Fedora/RHEL，每個 release 都附有 `.deb` 與 `.rpm`：
+Debian/Ubuntu 或 Fedora/RHEL，每個 release 都附有 `.deb` 與 `.rpm`。到 [最新 release](https://github.com/KoukeNeko/taiga-cli/releases/latest) 下載你架構對應的檔案，再於該目錄安裝：
 
 ```sh
-sudo dpkg -i ./taiga-cli_*.deb   # Debian / Ubuntu
-sudo rpm -i ./taiga-cli-*.rpm    # Fedora / RHEL
+sudo apt install ./taiga-cli_*.deb   # Debian / Ubuntu
+sudo dnf install ./taiga-cli-*.rpm   # Fedora / RHEL
 ```
 
-套件名稱為 `taiga-cli`，指令為 `taiga`。
+套件名稱為 `taiga-cli`，指令為 `taiga`。有新版時下載新檔重裝即可升級。
 
 安裝腳本、release archive、升級與解除安裝指令見 [INSTALL.zh-TW.md](https://github.com/KoukeNeko/taiga-cli/blob/main/INSTALL.zh-TW.md)。
 

@@ -17,14 +17,14 @@ scoop bucket add koukeneko https://github.com/KoukeNeko/scoop-bucket
 scoop install taiga
 ```
 
-On Debian/Ubuntu or Fedora/RHEL, each release attaches `.deb` and `.rpm` packages:
+On Debian/Ubuntu or Fedora/RHEL, each release attaches `.deb` and `.rpm` packages. Download the file for your architecture from the [latest release](https://github.com/KoukeNeko/taiga-cli/releases/latest), then install it from that directory:
 
 ```sh
-sudo dpkg -i ./taiga-cli_*.deb   # Debian / Ubuntu
-sudo rpm -i ./taiga-cli-*.rpm    # Fedora / RHEL
+sudo apt install ./taiga-cli_*.deb   # Debian / Ubuntu
+sudo dnf install ./taiga-cli-*.rpm   # Fedora / RHEL
 ```
 
-The package is named `taiga-cli`; the command is `taiga`.
+The package is named `taiga-cli`; the command is `taiga`. Download and install the newer file to upgrade.
 
 See [INSTALL.md](https://github.com/KoukeNeko/taiga-cli/blob/main/INSTALL.md) for the install scripts, release archives, and upgrade and uninstall commands.
 
