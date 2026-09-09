@@ -17,14 +17,33 @@ scoop bucket add koukeneko https://github.com/KoukeNeko/scoop-bucket
 scoop install taiga
 ```
 
-Debian/Ubuntu 或 Fedora/RHEL，每個 release 都附有 `.deb` 與 `.rpm`。到 [最新 release](https://github.com/KoukeNeko/taiga-cli/releases/latest) 下載你架構對應的檔案，再於該目錄安裝：
+Debian/Ubuntu 或 Fedora/RHEL，建議從簽章的 APT/DNF 倉庫安裝，`apt upgrade` / `dnf upgrade` 會自動更新。
+
+Debian / Ubuntu：
 
 ```sh
-sudo apt install ./taiga-cli_*.deb   # Debian / Ubuntu
-sudo dnf install ./taiga-cli-*.rpm   # Fedora / RHEL
+sudo install -d /etc/apt/keyrings
+sudo curl -fsSL https://koukeneko.github.io/taiga-cli/taiga-cli.gpg.key -o /etc/apt/keyrings/taiga-cli.gpg.key
+echo "deb [signed-by=/etc/apt/keyrings/taiga-cli.gpg.key] https://koukeneko.github.io/taiga-cli/deb stable main" | sudo tee /etc/apt/sources.list.d/taiga-cli.list
+sudo apt update && sudo apt install taiga-cli
 ```
 
-套件名稱為 `taiga-cli`，指令為 `taiga`。有新版時下載新檔重裝即可升級。
+Fedora / RHEL：
+
+```sh
+sudo tee /etc/yum.repos.d/taiga-cli.repo >/dev/null <<'EOF'
+[taiga-cli]
+name=Taiga CLI
+baseurl=https://koukeneko.github.io/taiga-cli/rpm
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://koukeneko.github.io/taiga-cli/taiga-cli.gpg.key
+EOF
+sudo dnf install taiga-cli
+```
+
+套件名稱為 `taiga-cli`，指令為 `taiga`。每個 release 也附有獨立的 `.deb`/`.rpm` 供直接下載——見 [INSTALL.zh-TW.md](https://github.com/KoukeNeko/taiga-cli/blob/main/INSTALL.zh-TW.md#linux-套件deb-與-rpm)。
 
 安裝腳本、release archive、升級與解除安裝指令見 [INSTALL.zh-TW.md](https://github.com/KoukeNeko/taiga-cli/blob/main/INSTALL.zh-TW.md)。
 

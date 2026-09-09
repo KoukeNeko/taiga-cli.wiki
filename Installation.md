@@ -17,14 +17,33 @@ scoop bucket add koukeneko https://github.com/KoukeNeko/scoop-bucket
 scoop install taiga
 ```
 
-On Debian/Ubuntu or Fedora/RHEL, each release attaches `.deb` and `.rpm` packages. Download the file for your architecture from the [latest release](https://github.com/KoukeNeko/taiga-cli/releases/latest), then install it from that directory:
+On Debian/Ubuntu or Fedora/RHEL, install from the signed APT/DNF repository so `apt upgrade` / `dnf upgrade` keeps `taiga` current.
+
+Debian / Ubuntu:
 
 ```sh
-sudo apt install ./taiga-cli_*.deb   # Debian / Ubuntu
-sudo dnf install ./taiga-cli-*.rpm   # Fedora / RHEL
+sudo install -d /etc/apt/keyrings
+sudo curl -fsSL https://koukeneko.github.io/taiga-cli/taiga-cli.gpg.key -o /etc/apt/keyrings/taiga-cli.gpg.key
+echo "deb [signed-by=/etc/apt/keyrings/taiga-cli.gpg.key] https://koukeneko.github.io/taiga-cli/deb stable main" | sudo tee /etc/apt/sources.list.d/taiga-cli.list
+sudo apt update && sudo apt install taiga-cli
 ```
 
-The package is named `taiga-cli`; the command is `taiga`. Download and install the newer file to upgrade.
+Fedora / RHEL:
+
+```sh
+sudo tee /etc/yum.repos.d/taiga-cli.repo >/dev/null <<'EOF'
+[taiga-cli]
+name=Taiga CLI
+baseurl=https://koukeneko.github.io/taiga-cli/rpm
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://koukeneko.github.io/taiga-cli/taiga-cli.gpg.key
+EOF
+sudo dnf install taiga-cli
+```
+
+The package is named `taiga-cli`; the command is `taiga`. Each release also attaches standalone `.deb`/`.rpm` for a direct download — see [INSTALL.md](https://github.com/KoukeNeko/taiga-cli/blob/main/INSTALL.md#linux-packages-deb-and-rpm).
 
 See [INSTALL.md](https://github.com/KoukeNeko/taiga-cli/blob/main/INSTALL.md) for the install scripts, release archives, and upgrade and uninstall commands.
 
