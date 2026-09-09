@@ -17,6 +17,15 @@ scoop bucket add koukeneko https://github.com/KoukeNeko/scoop-bucket
 scoop install taiga
 ```
 
+On Debian/Ubuntu or Fedora/RHEL, each release attaches `.deb` and `.rpm` packages:
+
+```sh
+sudo dpkg -i ./taiga-cli_*.deb   # Debian / Ubuntu
+sudo rpm -i ./taiga-cli-*.rpm    # Fedora / RHEL
+```
+
+The package is named `taiga-cli`; the command is `taiga`.
+
 See [INSTALL.md](https://github.com/KoukeNeko/taiga-cli/blob/main/INSTALL.md) for the install scripts, release archives, and upgrade and uninstall commands.
 
 ## Building from source
