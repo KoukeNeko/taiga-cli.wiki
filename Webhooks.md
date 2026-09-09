@@ -3,12 +3,12 @@
 ***English** · [繁體中文](Webhooks-zh-TW)*
 
 ```sh
-aihki webhook create --name CI --url https://ci.example.com/taiga --secret "$WEBHOOK_SECRET"
-aihki webhook list
-aihki webhook view CI
-aihki webhook test CI
-aihki webhook edit CI --url https://ci.example.com/hooks/taiga
-aihki webhook delete CI --yes
+taiga webhook create --name CI --url https://ci.example.com/taiga --secret "$WEBHOOK_SECRET"
+taiga webhook list
+taiga webhook view CI
+taiga webhook test CI
+taiga webhook edit CI --url https://ci.example.com/hooks/taiga
+taiga webhook delete CI --yes
 ```
 
 ## Secret handling

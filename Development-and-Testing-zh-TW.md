@@ -26,7 +26,7 @@ make verify
 make test-integration
 ```
 
-Harness 會用獨立的 `aihki-e2e` Compose project 在 `localhost:19000` 起一套真實的 Taiga，等待 API
+Harness 會用獨立的 `taiga-cli-e2e` Compose project 在 `localhost:19000` 起一套真實的 Taiga，等待 API
 就緒後建置 CLI 並執行帶 `integration` build tag 的測試，涵蓋 auth、專案、敏捷流程、Wiki、附件、
 batch、stats 與 export/import。
 
@@ -75,4 +75,4 @@ Release build 另外會簽署並 notarize macOS binary，打包工具透過 `SIG
 簽署，所有 archive 維持可重現。簽署只作用於 darwin 目標。
 
 維護者的完整發布流程見
-[RELEASING.md](https://github.com/KoukeNeko/aihki/blob/main/RELEASING.md)。
+[RELEASING.md](https://github.com/KoukeNeko/taiga-cli/blob/main/RELEASING.md)。

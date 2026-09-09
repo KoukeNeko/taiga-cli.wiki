@@ -1,9 +1,9 @@
-# Aihki 使用手冊
+# Taiga CLI 使用手冊
 
 *[English](Home) · **繁體中文***
 
 以 Go 實作的 [Taiga 6](https://taiga.io/) 獨立命令列客戶端，與 Taiga 專案並無隸屬關係。本手冊是完整的指令參考；專案概觀、設計原則與
-建置方式見 [README](https://github.com/KoukeNeko/aihki)。
+建置方式見 [README](https://github.com/KoukeNeko/taiga-cli)。
 
 ## 從這裡開始
 
@@ -43,6 +43,6 @@
 ## 共通約定
 
 - 工作項目可用裸 ref、`project#ref` 或 Taiga 網址指定。
-- 需要專案的指令會依序使用 `--project`、`AIHKI_PROJECT`、Git-local 設定、profile 預設值。
+- 需要專案的指令會依序使用 `--project`、`TAIGA_PROJECT`、Git-local 設定、profile 預設值。
 - 破壞性操作在非互動模式下必須提供 `--yes`。
 - 支援寫入的指令幾乎都提供 `--dry-run`，它會解析與驗證但不送出任何寫入請求。

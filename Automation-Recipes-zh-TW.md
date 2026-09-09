@@ -5,8 +5,8 @@
 三個「不是用鍵盤操作 Taiga」的可執行範例。三者都依賴 [JSON contract](JSON-Contract-zh-TW)：`--json` 提供
 穩定形狀、`--fields` 縮小回應、`--no-input` 確保不會卡在提示等待輸入，並以 exit code 判斷發生了什麼事。
 
-三個範例都需要在環境中設定 `AIHKI_API_URL` 與 `AIHKI_TOKEN`，或先用
-[`aihki auth login`](Authentication-and-Profiles-zh-TW) 登入。
+三個範例都需要在環境中設定 `TAIGA_API_URL` 與 `TAIGA_TOKEN`，或先用
+[`taiga auth login`](Authentication-and-Profiles-zh-TW) 登入。
 
 ## 1. CI 失敗時開立或更新 Taiga issue
 
@@ -25,11 +25,11 @@ jobs:
     if: ${{ github.event.workflow_run.conclusion == 'failure' }}
     runs-on: ubuntu-latest
     env:
-      AIHKI_API_URL: ${{ secrets.TAIGA_API_URL }}
-      AIHKI_TOKEN: ${{ secrets.TAIGA_TOKEN }}
-      AIHKI_PROJECT: example-project
+      TAIGA_API_URL: ${{ secrets.TAIGA_API_URL }}
+      TAIGA_TOKEN: ${{ secrets.TAIGA_TOKEN }}
+      TAIGA_PROJECT: example-project
     steps:
-      - run: curl -fsSL https://raw.githubusercontent.com/KoukeNeko/aihki/main/scripts/install.sh | sh
+      - run: curl -fsSL https://raw.githubusercontent.com/KoukeNeko/taiga-cli/main/scripts/install.sh | sh
       - name: Open or update the issue
         run: |
           export PATH="$HOME/.local/bin:$PATH"
@@ -37,20 +37,20 @@ jobs:
           run_url="${{ github.event.workflow_run.html_url }}"
 
           # --fields 讓回應只含腳本會讀的欄位。
-          existing=$(aihki search "$subject" --type issue --json --fields ref,subject --no-input |
+          existing=$(taiga search "$subject" --type issue --json --fields ref,subject --no-input |
                      jq -r --arg s "$subject" 'first(.items[] | select(.subject == $s) | .ref) // empty')
 
           if [ -n "$existing" ]; then
-            aihki issue comment "$existing" --body "Failed again: $run_url" --json --no-input
+            taiga issue comment "$existing" --body "Failed again: $run_url" --json --no-input
           else
-            aihki issue create --subject "$subject" \
+            taiga issue create --subject "$subject" \
               --description "First failure: $run_url" \
               --type Bug --json --no-input
           fi
 ```
 
 值得抄的是兩個細節，而不是整個檔案。`--fields ref,subject` 讓腳本只解析它真正用到的欄位，所以上游新增
-欄位不會改變它的行為。另外它完全不重試：寫入途中連線中斷時 `aihki` 會以 **11** 結束，而不是開出兩張
+欄位不會改變它的行為。另外它完全不重試：寫入途中連線中斷時 `taiga` 會以 **11** 結束，而不是開出兩張
 issue，該步驟隨即明確失敗 —— 對一個回報用的 job 來說，這正是我們要的結果。
 
 ## 2. 用 shell 腳本讀取 backlog
@@ -62,7 +62,7 @@ issue，該步驟隨即明確失敗 —— 對一個回報用的 job 來說，�
 set -eu
 
 # 未指派且未關閉的 issue。
-aihki issue list --limit 200 --json --fields ref,subject,status,assignee,is_closed --no-input |
+taiga issue list --limit 200 --json --fields ref,subject,status,assignee,is_closed --no-input |
     jq -r '.items[]
            | select(.is_closed == false and (.assignee // "") == "")
            | "#\(.ref)\t\(.status)\t\(.subject)"'
@@ -71,7 +71,7 @@ aihki issue list --limit 200 --json --fields ref,subject,status,assignee,is_clos
 要依結果分支時，判斷 exit code 而不是比對訊息文字：
 
 ```sh
-if aihki issue view 42 --json --fields ref,version --no-input > /tmp/issue.json; then
+if taiga issue view 42 --json --fields ref,version --no-input > /tmp/issue.json; then
     version=$(jq -r '.data.version' /tmp/issue.json)
 else
     case $? in
@@ -92,7 +92,7 @@ fi
 Agent 不應該用猜的來判斷一個指令能不能無人監督執行 —— 直接問工具。
 
 ```sh
-aihki schema issue create --json --no-input
+taiga schema issue create --json --no-input
 ```
 
 ```json
@@ -115,7 +115,7 @@ aihki schema issue create --json --no-input
 不會有任何寫入請求離開這個行程：
 
 ```sh
-aihki issue edit 42 --status "In progress" --assignee alice --dry-run --json --no-input
+taiga issue edit 42 --status "In progress" --assignee alice --dry-run --json --no-input
 ```
 
 ```json
@@ -145,7 +145,7 @@ aihki issue edit 42 --status "In progress" --assignee alice --dry-run --json --n
 接著才真正寫入，並處理兩種「不是成功」的回應：
 
 ```sh
-if aihki issue edit 42 --status "In progress" --base-version 7 --json --no-input; then
+if taiga issue edit 42 --status "In progress" --base-version 7 --json --no-input; then
     echo "已套用"
 else
     case $? in
@@ -167,12 +167,12 @@ Taiga 是**逐欄位**比對版本 —— 比鎖定寬鬆，而且很容易被�
 ### 不同欄位：兩邊都生效
 
 ```console
-$ aihki issue view 4 --json --fields ref,subject,status,version
+$ taiga issue view 4 --json --fields ref,subject,status,version
 {"data":{"ref":4,"status":"New","subject":"Refresh tokens on 401","version":1},"meta":{"contract":1}}
 
 # 此時另一人在網頁 UI 改了 subject
 
-$ aihki issue edit 4 --status "In progress" --base-version 1
+$ taiga issue edit 4 --status "In progress" --base-version 1
 Updated issue atlas-commerce#4: Refresh tokens on 401 and 403 (version 3)
 $ echo $?
 0
@@ -186,14 +186,14 @@ $ echo $?
 ```console
 # 另一人先把 status 改成 In progress
 
-$ aihki issue edit 5 --status Closed --base-version 1
+$ taiga issue edit 5 --status Closed --base-version 1
 Error: version: The version doesn't match with the current one
 $ echo $?
 6
 ```
 
 ```console
-$ aihki --json issue edit 5 --status Closed --base-version 1
+$ taiga --json issue edit 5 --status Closed --base-version 1
 {"error":{"code":"occ_conflict","message":"version: The version doesn't match with the current one","retryable":false,"details":{"version":"The version doesn't match with the current one"},"upstream_status":400},"meta":{"contract":1}}
 ```
 

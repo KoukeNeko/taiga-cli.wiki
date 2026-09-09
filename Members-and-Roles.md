@@ -5,10 +5,10 @@
 ## Roles
 
 ```sh
-aihki role list
-aihki role create --name Reviewer --computable=false
-aihki role edit reviewer --permission view_us --permission comment_us
-aihki role delete reviewer --move-to ux --yes
+taiga role list
+taiga role create --name Reviewer --computable=false
+taiga role edit reviewer --permission view_us --permission comment_us
+taiga role delete reviewer --move-to ux --yes
 ```
 
 `--permission` may be repeated. It **replaces** the role's permission set rather than adding to it.
@@ -20,10 +20,10 @@ the target role before deleting.
 ## Members
 
 ```sh
-aihki member list
-aihki member add alice@example.com --role reviewer
-aihki member edit alice@example.com --role ux --admin=false
-aihki member remove alice@example.com --yes
+taiga member list
+taiga member add alice@example.com --role reviewer
+taiga member edit alice@example.com --role ux --admin=false
+taiga member remove alice@example.com --yes
 ```
 
 `member add` accepts an existing username or email. For an email that does not exist on the site,

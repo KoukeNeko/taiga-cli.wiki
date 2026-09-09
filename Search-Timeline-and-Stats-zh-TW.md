@@ -5,9 +5,9 @@
 ## Search
 
 ```sh
-aihki search "token refresh"
-aihki search "login" --type issue
-aihki search "API tests" --type task --json --fields kind,ref,subject
+taiga search "token refresh"
+taiga search "login" --type issue
+taiga search "API tests" --type task --json --fields kind,ref,subject
 ```
 
 搜尋範圍是目前選定的專案，涵蓋 epic、story、task、issue 與 wiki。Taiga server 每次最多回傳 150 筆，
@@ -16,8 +16,8 @@ aihki search "API tests" --type task --json --fields kind,ref,subject
 ## Timeline
 
 ```sh
-aihki timeline
-aihki timeline --only-relevant=false --page 2 --limit 50
+taiga timeline
+taiga timeline --only-relevant=false --page 2 --limit 50
 ```
 
 使用目前選定的專案，預設排除低訊號的 change 與 delete 事件；`--only-relevant=false` 可看到完整事件流。
@@ -28,12 +28,12 @@ aihki timeline --only-relevant=false --page 2 --limit 50
 ## Stats
 
 ```sh
-aihki stats project
-aihki stats issues example-project
-aihki stats members
-aihki stats sprint sprint-27
-aihki stats discover
-aihki stats system
+taiga stats project
+taiga stats issues example-project
+taiga stats members
+taiga stats sprint sprint-27
+taiga stats discover
+taiga stats system
 ```
 
 | 指令 | 內容 |

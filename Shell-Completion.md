@@ -3,14 +3,14 @@
 ***English** · [繁體中文](Shell-Completion-zh-TW)*
 
 ```sh
-aihki completion bash
-aihki completion zsh
-aihki completion fish
-aihki completion powershell
+taiga completion bash
+taiga completion zsh
+taiga completion fish
+taiga completion powershell
 ```
 
 Write the output into the completion directory for your shell to enable it; exact paths are in
-[INSTALL.md](https://github.com/KoukeNeko/aihki/blob/main/INSTALL.md).
+[INSTALL.md](https://github.com/KoukeNeko/taiga-cli/blob/main/INSTALL.md).
 
 ## Dynamic candidates
 

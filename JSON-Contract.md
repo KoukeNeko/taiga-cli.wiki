@@ -10,7 +10,7 @@ The CLI **never** changes its output format just because the output was piped. M
 output requires `--json`:
 
 ```sh
-aihki issue view example-project#42 \
+taiga issue view example-project#42 \
   --json \
   --fields id,ref,subject,status,version \
   --no-input
@@ -60,8 +60,8 @@ migration notes in the release.
 ## Schema descriptors
 
 ```sh
-aihki schema issue view --json
-aihki schema --json
+taiga schema issue view --json
+taiga schema --json
 ```
 
 Each command's descriptor carries input and output JSON Schema (draft 2020-12) plus two annotations
@@ -101,7 +101,7 @@ in flight reports `11` instead, because Taiga does not undo a write when the cli
 ## Dry runs
 
 ```sh
-aihki issue edit 42 \
+taiga issue edit 42 \
   --subject "New subject" \
   --dry-run \
   --json \

@@ -7,7 +7,7 @@
 要求 username 與不回顯的 password，成功後把 token 存入作業系統 keyring：
 
 ```sh
-aihki auth login \
+taiga auth login \
   --host https://taiga.example.com/taiga/ \
   --profile company
 ```
@@ -21,7 +21,7 @@ aihki auth login \
 
 ```sh
 printf '%s\n' "$TOKEN" |
-  aihki auth login \
+  taiga auth login \
     --api-url https://taiga.example.com/taiga/api/v1/ \
     --profile company \
     --with-token
@@ -33,16 +33,16 @@ CLI 會用這個 token 呼叫 `users/me` 驗證後才寫入 keyring。SSO 或 LD
 ## 狀態與登出
 
 ```sh
-aihki auth status
-aihki auth status --json
-aihki auth logout
+taiga auth status
+taiga auth status --json
+taiga auth logout
 ```
 
 `logout` 只刪除目前 profile 對應的 keyring 項目，不會動到設定檔中的 API URL 與預設專案。
 
 ## Token 來源優先序
 
-1. `AIHKI_TOKEN` 環境變數
+1. `TAIGA_TOKEN` 環境變數
 2. OS keyring 中 `profile|api_url` 對應的項目
 
 keyring 的 key 同時包含 profile 與 API URL，所以同一個 profile 換到別的站台不會誤用舊 token。Token 永遠
@@ -61,11 +61,11 @@ project = "example-project"
 ```
 
 ```sh
-aihki config list
-aihki config list --json
-aihki config set profile company
-aihki config set api-url https://taiga.example.com/taiga/api/v1/
-aihki config set project example-project
+taiga config list
+taiga config list --json
+taiga config set profile company
+taiga config set api-url https://taiga.example.com/taiga/api/v1/
+taiga config set project example-project
 ```
 
 Profile 名稱只接受英數字與 `-`、`_`、`.`。
@@ -74,8 +74,8 @@ Profile 名稱只接受英數字與 `-`、`_`、`.`。
 
 ```text
 command flag
-→ AIHKI_PROFILE / AIHKI_API_URL / AIHKI_PROJECT / AIHKI_TOKEN
-→ Git-local aihki.profile / aihki.project
+→ TAIGA_PROFILE / TAIGA_API_URL / TAIGA_PROJECT / TAIGA_TOKEN
+→ Git-local taiga.profile / taiga.project
 → current profile
 → safe defaults
 ```
@@ -85,9 +85,9 @@ command flag
 把 profile 與 project 限定在目前的 repository：
 
 ```sh
-aihki project use example-project --local
-aihki config set project example-project --local
-aihki config list --local
+taiga project use example-project --local
+taiga config set project example-project --local
+taiga config list --local
 ```
 
 這些值寫進 `.git/config` 的 `taiga.profile` 與 `taiga.project`，屬於 repository 的本機設定，不會被 commit，

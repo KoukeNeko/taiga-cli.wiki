@@ -8,7 +8,7 @@ Prompts for a username and a password that is not echoed, then stores the token 
 system keyring:
 
 ```sh
-aihki auth login \
+taiga auth login \
   --host https://taiga.example.com/taiga/ \
   --profile company
 ```
@@ -23,7 +23,7 @@ Interactive login requires a TTY. In CI or any non-interactive environment, use 
 
 ```sh
 printf '%s\n' "$TOKEN" |
-  aihki auth login \
+  taiga auth login \
     --api-url https://taiga.example.com/taiga/api/v1/ \
     --profile company \
     --with-token
@@ -36,9 +36,9 @@ existing token this way.
 ## Status and logout
 
 ```sh
-aihki auth status
-aihki auth status --json
-aihki auth logout
+taiga auth status
+taiga auth status --json
+taiga auth logout
 ```
 
 `logout` removes only the keyring entry for the current profile. The API URL and default project in
@@ -46,7 +46,7 @@ the config file are left alone.
 
 ## Token resolution order
 
-1. The `AIHKI_TOKEN` environment variable
+1. The `TAIGA_TOKEN` environment variable
 2. The keyring entry for `profile|api_url`
 
 The keyring key includes both the profile and the API URL, so pointing one profile at a different
@@ -65,11 +65,11 @@ project = "example-project"
 ```
 
 ```sh
-aihki config list
-aihki config list --json
-aihki config set profile company
-aihki config set api-url https://taiga.example.com/taiga/api/v1/
-aihki config set project example-project
+taiga config list
+taiga config list --json
+taiga config set profile company
+taiga config set api-url https://taiga.example.com/taiga/api/v1/
+taiga config set project example-project
 ```
 
 Profile names accept letters, digits, and `-`, `_`, `.` only.
@@ -78,8 +78,8 @@ Profile names accept letters, digits, and `-`, `_`, `.` only.
 
 ```text
 command flag
-→ AIHKI_PROFILE / AIHKI_API_URL / AIHKI_PROJECT / AIHKI_TOKEN
-→ Git-local aihki.profile / aihki.project
+→ TAIGA_PROFILE / TAIGA_API_URL / TAIGA_PROJECT / TAIGA_TOKEN
+→ Git-local taiga.profile / taiga.project
 → current profile
 → safe defaults
 ```
@@ -89,9 +89,9 @@ command flag
 Scope a profile and project to the current repository:
 
 ```sh
-aihki project use example-project --local
-aihki config set project example-project --local
-aihki config list --local
+taiga project use example-project --local
+taiga config set project example-project --local
+taiga config list --local
 ```
 
 These values are written to `taiga.profile` and `taiga.project` in `.git/config`. They are local

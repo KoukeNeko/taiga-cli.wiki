@@ -5,14 +5,14 @@
 ## Wiki pages
 
 ```sh
-aihki wiki list
-aihki wiki view api-guide
-aihki wiki create --slug api-guide --body-file guide.md
-printf '%s\n' '# Updated guide' | aihki wiki edit api-guide --body-file -
-aihki wiki watch api-guide
-aihki wiki unwatch api-guide
-aihki wiki history api-guide --type activity
-aihki wiki delete api-guide --yes
+taiga wiki list
+taiga wiki view api-guide
+taiga wiki create --slug api-guide --body-file guide.md
+printf '%s\n' '# Updated guide' | taiga wiki edit api-guide --body-file -
+taiga wiki watch api-guide
+taiga wiki unwatch api-guide
+taiga wiki history api-guide --type activity
+taiga wiki delete api-guide --yes
 ```
 
 A wiki identifier can be a bare slug, a `project#slug` pair, or a Taiga wiki URL.
@@ -24,10 +24,10 @@ non-interactive.
 ## Navigation links
 
 ```sh
-aihki wiki-link list
-aihki wiki-link create --title "API Guide"
-aihki wiki-link edit api-guide --title "Public API Guide"
-aihki wiki-link delete api-guide --yes
+taiga wiki-link list
+taiga wiki-link create --title "API Guide"
+taiga wiki-link edit api-guide --title "Public API Guide"
+taiga wiki-link delete api-guide --yes
 ```
 
 Taiga derives an immutable `href` from the title, so changing the title later does not change the

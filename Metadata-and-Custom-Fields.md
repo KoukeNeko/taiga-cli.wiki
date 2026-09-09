@@ -5,11 +5,11 @@
 ## Workflow metadata
 
 ```sh
-aihki metadata list issue-status
-aihki metadata view issue-status Review
-aihki metadata create issue-status --name Review --color '#4A90E2'
-aihki metadata edit issue-status Review --closed=true
-aihki metadata delete issue-status Review --move-to New --yes
+taiga metadata list issue-status
+taiga metadata view issue-status Review
+taiga metadata create issue-status --name Review --color '#4A90E2'
+taiga metadata edit issue-status Review --closed=true
+taiga metadata delete issue-status Review --move-to New --yes
 ```
 
 Eight kinds are supported:
@@ -35,12 +35,12 @@ to confirm it is really gone, and reports `ambiguous_commit` if it is not.
 ## Custom fields
 
 ```sh
-aihki custom-field create issue --name Environment --type dropdown --option staging --option production
-aihki custom-field list issue
-aihki custom-field set issue 42 --value Environment='"staging"' --value Attempts=3
-aihki custom-field values issue 42
-aihki custom-field set issue 42 --unset Environment
-aihki custom-field delete issue Environment --yes
+taiga custom-field create issue --name Environment --type dropdown --option staging --option production
+taiga custom-field list issue
+taiga custom-field set issue 42 --value Environment='"staging"' --value Attempts=3
+taiga custom-field values issue 42
+taiga custom-field set issue 42 --unset Environment
+taiga custom-field delete issue Environment --yes
 ```
 
 Custom field definitions apply to `epic`, `story`, `task`, and `issue`.
@@ -69,19 +69,19 @@ an empty object that the server-side validator would reject as blank.
 ## Due-date presets
 
 ```sh
-aihki due-date list story
-aihki due-date create story --name "One week" --days 7 --color '#4A90E2'
-aihki due-date edit story "One week" --days 5
-aihki due-date delete story "One week" --yes
+taiga due-date list story
+taiga due-date create story --name "One week" --days 7 --color '#4A90E2'
+taiga due-date edit story "One week" --days 5
+taiga due-date delete story "One week" --yes
 ```
 
 ## Swimlanes
 
 ```sh
-aihki swimlane list
-aihki swimlane create --name Backend --order 2
-aihki swimlane wip Backend "In progress" --limit 3
-aihki swimlane delete Backend --move-to Default --yes
+taiga swimlane list
+taiga swimlane create --name Backend --order 2
+taiga swimlane wip Backend "In progress" --limit 3
+taiga swimlane delete Backend --move-to Default --yes
 ```
 
 `swimlane wip` sets the WIP limit for one status column within that swimlane.
@@ -89,11 +89,11 @@ aihki swimlane delete Backend --move-to Default --yes
 ## Tags
 
 ```sh
-aihki tag list
-aihki tag create backend --color '#4A90E2'
-aihki tag edit backend --name platform
-aihki tag mix platform --from api --from database
-aihki tag delete platform --yes
+taiga tag list
+taiga tag create backend --color '#4A90E2'
+taiga tag edit backend --name platform
+taiga tag mix platform --from api --from database
+taiga tag delete platform --yes
 ```
 
 `tag mix` merges source tags into the target: every work item using a source tag switches to the

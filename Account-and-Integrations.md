@@ -5,10 +5,10 @@
 ## Notifications
 
 ```sh
-aihki notification policy list --json
-aihki notification policy edit 17 --email involved --live all --web=true
-aihki notification web list --unread --json
-aihki notification web read --all
+taiga notification policy list --json
+taiga notification policy edit 17 --email involved --live all --web=true
+taiga notification web list --unread --json
+taiga notification web read --all
 ```
 
 When listing notification policies, Taiga provisions any missing policies for existing project
@@ -19,9 +19,9 @@ your levels with a PATCH — this works around an upstream Taiga 6 issue where a
 ## Applications and tokens
 
 ```sh
-aihki application list --json
-aihki application tokens --json
-aihki application revoke 9 --yes
+taiga application list --json
+taiga application tokens --json
+taiga application revoke 9 --yes
 ```
 
 `application list` derives a deduplicated list of applications from the current user's authorized
@@ -33,10 +33,10 @@ carries one, never appear in output.
 ## User storage
 
 ```sh
-aihki storage list --json
-aihki storage set dashboard --value '{"compact":true}'
-aihki storage get dashboard --json
-aihki storage delete dashboard --yes
+taiga storage list --json
+taiga storage set dashboard --value '{"compact":true}'
+taiga storage get dashboard --json
+taiga storage delete dashboard --yes
 ```
 
 Storage keys **must not contain `.` or `/`** — Taiga's URL router reserves both characters, and using
@@ -45,9 +45,9 @@ them produces a server-side routing error.
 ## Third-party importer gateway
 
 ```sh
-aihki integration providers --json
-aihki integration call github list-projects --input ./github-import.json --json
-aihki integration call jira import-project --input ./jira-import.json --yes --json
+taiga integration providers --json
+taiga integration call github list-projects --input ./github-import.json --json
+taiga integration call jira import-project --input ./jira-import.json --yes --json
 ```
 
 Importer routes for GitHub, GitLab, Jira, Trello, Asana, and Pivotal are supported.
